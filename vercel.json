@@ -1,0 +1,7 @@
+{
+  "redirects": [
+    { "source": "/case-crm.html", "destination": "/crm.html", "permanent": false },
+    { "source": "/case-prodoctorov.html", "destination": "/doctor.html", "permanent": false },
+    { "source": "/case-tbank.html", "destination": "/travel.html", "permanent": false }
+  ]
+}

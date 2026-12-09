@@ -1,0 +1,257 @@
+.hero-tv {
+  left: 386px;
+  top: calc(192.5px - max(0px, var(--portfolio-hero-lift, 0px) - 106px));
+  width: 348px;
+  height: 339px;
+}
+
+.hero-tv-body {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.hero-tv-screen {
+  position: absolute;
+  inset: 7.8% 8.8% 26.6% 8.7%;
+  overflow: hidden;
+  isolation: isolate;
+  background: #141516;
+  clip-path: polygon(
+    0% 8%, 0.6% 3.5%, 2% 1.8%, 8% 0.8%, 24% 0.2%, 50% 0%,
+    76% 0.2%, 92% 0.8%, 98% 1.8%, 99.4% 3.5%, 100% 8%,
+    100% 93%, 99.4% 97%, 98% 98.4%, 91% 99.2%, 75% 99.8%,
+    50% 100%, 25% 99.8%, 9% 99.2%, 2% 98.4%, 0.6% 97%, 0% 93%
+  );
+}
+
+.hero-tv[data-state="off"] .hero-tv-screen {
+  visibility: hidden;
+}
+
+.hero-tv-picture,
+.hero-tv-channel,
+.hero-tv-noise,
+.hero-tv-sweep,
+.hero-tv-screen::after {
+  position: absolute;
+  inset: 0;
+}
+
+.hero-tv-picture {
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.hero-tv-static {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: none;
+  background: #285881;
+}
+
+.hero-tv[data-no-signal] .hero-tv-static { display: block; }
+
+.hero-tv[data-no-signal] .hero-tv-screen::after {
+  background:
+    radial-gradient(ellipse at 51% 48%, transparent 42%, rgb(0 12 36 / .28) 100%),
+    repeating-linear-gradient(180deg, transparent 0 2px, rgb(0 10 23 / .07) 2px 3px);
+}
+
+.hero-tv-channel {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(.9) saturate(.91);
+}
+
+.hero-tv-video {
+  pointer-events: none;
+}
+
+.hero-tv-channel--contain {
+  object-fit: contain;
+}
+
+.hero-tv-channel[hidden] {
+  display: none;
+}
+
+.hero-tv-picture:has(> .hero-tv-portrait:not([hidden])) {
+  background: #fff;
+}
+
+/* Follow the original shoulder slope, rounding only the outer tips. */
+.hero-tv-picture:has(> .hero-tv-portrait:not([hidden]))::before,
+.hero-tv-picture:has(> .hero-tv-portrait:not([hidden]))::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  width: 14%;
+  height: 12%;
+}
+
+.hero-tv-picture:has(> .hero-tv-portrait:not([hidden]))::before {
+  left: 0;
+  background: linear-gradient(#202020, #101010);
+  clip-path: polygon(
+    100% 19%, 42% 59.02%, 37.77% 62.06%, 33.44% 65.53%,
+    29.22% 69.52%, 25.3% 74.11%, 21.86% 79.37%, 19.11% 85.38%,
+    17.22% 92.23%, 16.4% 100%, 100% 100%
+  );
+}
+
+.hero-tv-picture:has(> .hero-tv-portrait:not([hidden]))::after {
+  right: 0;
+  background: linear-gradient(#1c1c1c, #0d0d0d);
+  clip-path: polygon(
+    0% 9%, 58% 50.18%, 62.23% 53.58%, 66.56% 57.88%,
+    70.78% 63.05%, 74.7% 69.02%, 78.14% 75.75%, 80.89% 83.19%,
+    82.78% 91.29%, 83.6% 100%, 0% 100%
+  );
+}
+
+.hero-tv-portrait {
+  z-index: 1;
+  inset: -11% auto auto 50%;
+  width: 73%;
+  height: auto;
+  transform: translateX(-50%);
+  filter: saturate(.91);
+}
+
+.hero-tv-screen::after {
+  content: "";
+  z-index: 3;
+  background:
+    radial-gradient(ellipse at 50% 46%, transparent 46%, rgb(0 0 0 / .36) 100%),
+    repeating-linear-gradient(180deg, transparent 0 2px, rgb(0 0 0 / .13) 2px 3px);
+  box-shadow: inset 0 0 4px 1px rgb(0 0 0 / .44);
+  pointer-events: none;
+}
+
+.hero-tv-screen:has(.hero-tv-portrait:not([hidden]))::after {
+  background: repeating-linear-gradient(180deg, transparent 0 2px, rgb(0 0 0 / .055) 2px 3px);
+  box-shadow: none;
+}
+
+.hero-tv-noise {
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  background: #666;
+  opacity: 0;
+}
+
+.hero-tv-sweep {
+  z-index: 2;
+  inset: auto 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.hero-tv:is([data-state="starting"], [data-state="stopping"]) .hero-tv-picture {
+  animation: hero-tv-raster-in var(--tv-power-time) both;
+}
+
+.hero-tv:is([data-state="starting"], [data-state="stopping"]) .hero-tv-sweep {
+  top: 50%;
+  height: 2px;
+  background: #dbefff;
+  box-shadow: 0 0 9px 2px rgb(173 215 255 / .54);
+  animation: hero-tv-power-line var(--tv-power-time) both;
+}
+
+.hero-tv[data-state="stopping"] :is(.hero-tv-picture, .hero-tv-sweep) {
+  animation-direction: reverse;
+}
+
+.hero-tv[data-state="tuning"] .hero-tv-picture {
+  animation: hero-tv-signal-shift var(--tv-tuning-time) steps(1, end) both;
+}
+
+.hero-tv[data-state="tuning"] .hero-tv-noise {
+  animation: hero-tv-snow var(--tv-tuning-time) steps(1, end) both;
+}
+
+.hero-tv[data-state="tuning"] .hero-tv-sweep {
+  top: -21%;
+  height: 22%;
+  background: linear-gradient(transparent, rgb(202 221 230 / .55) 52%, rgb(0 0 0 / .62) 63%, transparent);
+  animation: hero-tv-tracking var(--tv-tuning-time) linear both;
+}
+
+.hero-tv-light {
+  position: absolute;
+  left: 52.3%;
+  top: 87.9%;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #e95742;
+  box-shadow: 0 0 4px rgb(255 74 46 / .75);
+  transform: translate(-50%, -50%);
+}
+
+.hero-tv[data-state="off"] .hero-tv-light {
+  visibility: hidden;
+}
+
+.hero-tv-power {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 6%;
+  background: transparent;
+}
+
+@keyframes hero-tv-raster-in {
+  0%, 27% { opacity: 0; transform: scale(0, .004); }
+  43% { opacity: .35; transform: scale(.83, .013); }
+  58% { opacity: .8; transform: scale(1, .14); }
+  82% { opacity: 1; transform: scale(1, 1.04); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+@keyframes hero-tv-power-line {
+  0%, 16% { opacity: 0; transform: scaleX(.015); }
+  28% { opacity: .8; transform: scaleX(.06); }
+  46% { opacity: .9; transform: scaleX(.9); }
+  64%, 100% { opacity: 0; transform: scaleX(1); }
+}
+
+@keyframes hero-tv-signal-shift {
+  0% { transform: translateX(0); opacity: .85; }
+  20% { transform: translate(-4%, 2%) scale(1.08); opacity: .65; }
+  50% { transform: translate(5%, -3%) scale(1.12); opacity: .25; }
+  75%, 100% { transform: translateX(0); opacity: 0; }
+}
+
+@keyframes hero-tv-snow {
+  0% { transform: scale(1.1); opacity: .18; }
+  20% { transform: translate(-3%, 2%) scale(1.12); opacity: .62; }
+  43% { transform: translate(2%, -3%) scale(1.14); opacity: .84; }
+  71% { transform: translate(-2%, 1%) scale(1.1); opacity: .52; }
+  90%, 100% { transform: scale(1.1); opacity: .22; }
+}
+
+@keyframes hero-tv-tracking {
+  0% { transform: translateY(0); opacity: .15; }
+  28% { opacity: .75; }
+  85% { opacity: .5; }
+  100% { transform: translateY(565%); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-tv[data-state] .hero-tv-picture,
+  .hero-tv[data-state] .hero-tv-noise,
+  .hero-tv[data-state] .hero-tv-sweep {
+    animation: none;
+  }
+}

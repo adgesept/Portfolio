@@ -1,0 +1,176 @@
+.canvas:has(.crm-comparison) {
+  --comparison-scale: 1;
+  --crm-final-height: calc(1120px * 1780 / 1440);
+  --crm-label-height: calc(26px * var(--comparison-scale));
+  --crm-comparison-height: calc(796px + var(--crm-label-height));
+  --crm-comparison-offset: calc(var(--crm-final-height) + 32px + var(--crm-comparison-height) - 1384px);
+}
+
+.crm-final-design {
+  top: 214px;
+  left: 0;
+  width: 1120px;
+  height: var(--crm-final-height);
+  border-radius: 16px;
+}
+
+.crm-comparison {
+  --comparison-position: 50%;
+  --comparison-handle: calc(44px * var(--comparison-scale));
+  --crm-screen-inset: 8.6%;
+  --crm-screen-top: 11.9%;
+  top: calc(214px + var(--crm-final-height) + 32px);
+  left: 0;
+  width: 1120px;
+  height: var(--crm-comparison-height);
+  scroll-margin-top: calc(72px * var(--comparison-scale));
+}
+
+.crm-comparison__labels {
+  display: flex;
+  justify-content: space-between;
+  color: #5f6467;
+  font: inherit;
+  font-size: calc(14px * var(--comparison-scale));
+  line-height: 1.2;
+}
+
+.crm-comparison__stage {
+  position: absolute;
+  inset: var(--crm-label-height) 0 0;
+  overflow: hidden;
+  background: #f1f1f1;
+  border-radius: 16px;
+}
+
+.crm-comparison__stage::before {
+  content: "";
+  position: absolute;
+  inset: 8.6% 6.3% -2%;
+  border: 2px solid #4e5259;
+  border-radius: 22px 22px 0 0;
+  background: linear-gradient(#26282d, #191b1e);
+  box-shadow: 0 5px 16px rgba(22, 25, 29, .16);
+}
+
+.crm-comparison__stage::after {
+  content: "";
+  position: absolute;
+  top: 10.15%;
+  left: 50%;
+  width: 4px;
+  height: 4px;
+  translate: -50% -50%;
+  border: 2px solid #131519;
+  box-sizing: content-box;
+  border-radius: 50%;
+  background: #465465;
+}
+
+.crm-comparison__images {
+  position: absolute;
+  inset: var(--crm-screen-top) var(--crm-screen-inset) 0;
+  overflow: hidden;
+  background: #f7f9fa;
+  pointer-events: none;
+}
+
+.crm-comparison__side {
+  position: absolute;
+  inset: 0;
+}
+
+.crm-comparison__side img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.crm-comparison__side--before {
+  clip-path: inset(0 calc(100% - var(--comparison-position)) 0 0);
+}
+
+.crm-comparison__divider {
+  position: absolute;
+  inset-block: 0;
+  left: var(--comparison-position);
+  width: calc(2px * var(--comparison-scale));
+  translate: -50% 0;
+  background: white;
+  box-shadow: 0 0 0 1px rgb(35 35 35 / 18%);
+}
+
+.crm-comparison__control {
+  position: absolute;
+  inset-inline: var(--crm-screen-inset);
+  top: calc((100% + var(--crm-screen-top)) / 2);
+  translate: 0 -50%;
+  height: var(--comparison-handle);
+}
+
+.crm-comparison__range {
+  appearance: none;
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: ew-resize;
+  touch-action: pan-y;
+}
+
+.crm-comparison__range::-webkit-slider-thumb {
+  appearance: none;
+  width: 1px;
+  height: 100%;
+}
+
+.crm-comparison__range::-moz-range-thumb {
+  width: 1px;
+  height: 100%;
+  border: 0;
+}
+
+.crm-comparison__handle {
+  position: absolute;
+  top: 0;
+  left: var(--comparison-position);
+  translate: -50% 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: calc(6px * var(--comparison-scale));
+  width: var(--comparison-handle);
+  height: var(--comparison-handle);
+  border: 1px solid #e7e7e7;
+  border-radius: 50%;
+  background: white;
+  color: #232323;
+  box-shadow: 0 2px 12px rgb(35 35 35 / 18%);
+  pointer-events: none;
+}
+
+.crm-comparison__handle::before,
+.crm-comparison__handle::after {
+  content: "";
+  width: calc(6px * var(--comparison-scale));
+  height: calc(6px * var(--comparison-scale));
+  border: solid currentColor;
+  border-width: 0 calc(1.5px * var(--comparison-scale)) calc(1.5px * var(--comparison-scale)) 0;
+}
+
+.crm-comparison__handle::before { rotate: 135deg; }
+.crm-comparison__handle::after { rotate: -45deg; }
+
+.crm-comparison__range:focus-visible + .crm-comparison__handle {
+  outline: 3px solid #0077ff;
+  outline-offset: 3px;
+}
+
+@media (max-width: 700px) {
+  .crm-comparison__labels {
+    font-size: calc(12px * var(--comparison-scale));
+  }
+}

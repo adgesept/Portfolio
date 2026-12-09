@@ -1,583 +1,272 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ru">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Ваге Цатурян — продуктовый дизайнер</title>
-<meta name="description" content="Портфолио продуктового дизайнера Ваге Цатуряна: кейсы по редизайну CRM, ПроДокторов и Т-Банка.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<style>
-/* ===== Дизайн-токены (взяты из Figma) ===== */
-:root {
-  --color-black: #232323;
-  --color-gray-700: #404446;
-  --color-gray-200: #E1E1E1;
-  --color-gray-100: #F2F4F5;
-  --color-white: #FFFFFF;
-
-  --font-main: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-
-  --radius-l: 24px;
-  --radius-m: 16px;
-  --radius-pill: 40px;
-
-  --content-width: 1000px;
-  --text-width: 800px;
-}
-
-* { box-sizing: border-box; }
-
-html { scroll-behavior: smooth; }
-
-body {
-  margin: 0;
-  font-family: var(--font-main);
-  color: var(--color-gray-700);
-  background: var(--color-white);
-  -webkit-font-smoothing: antialiased;
-}
-
-img { display: block; max-width: 100%; }
-
-a { text-decoration: none; color: inherit; }
-
-ul { margin: 0; padding: 0; }
-li { margin-bottom: 8px; }
-li:last-child { margin-bottom: 0; }
-
-p { margin: 0; }
-
-/* ===== Типографика ===== */
-.h1 { font-size: 40px; line-height: 48px; font-weight: 600; color: var(--color-black); margin: 0; }
-.h2 { font-size: 32px; line-height: 40px; font-weight: 600; color: var(--color-black); margin: 0; }
-.h3 { font-size: 24px; line-height: 32px; font-weight: 600; color: var(--color-black); margin: 0; }
-.text-l { font-size: 18px; line-height: 26px; font-weight: 400; }
-.text-l-medium { font-size: 18px; line-height: 26px; font-weight: 500; color: var(--color-black); }
-.text-m { font-size: 16px; line-height: 24px; font-weight: 400; }
-
-/* ===== Иконка стрелки (инлайн, без картинок) ===== */
-.icon-arrow {
-  width: 24px;
-  height: 24px;
-  flex-shrink: 0;
-}
-.icon-arrow svg { display: block; width: 100%; height: 100%; }
-
-/* ===== Плейсхолдер для ещё не загруженных картинок ===== */
-.img-box {
-  position: relative;
-  width: 100%;
-  border-radius: var(--radius-m);
-  overflow: hidden;
-  background: var(--color-gray-100);
-}
-.img-box img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-.img-placeholder {
-  display: none;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  padding: 24px;
-  width: 100%;
-  height: 100%;
-  min-height: 160px;
-  color: #9AA0A3;
-  font-size: 14px;
-  line-height: 20px;
-  background:
-    repeating-linear-gradient(45deg, #EDEFF0, #EDEFF0 10px, #F5F6F7 10px, #F5F6F7 20px);
-}
-.img-box.is-broken img { display: none; }
-.img-box.is-broken .img-placeholder { display: flex; }
-
-/* ===== Header controls: back button ===== */
-.back-btn {
-  position: fixed;
-  top: 24px;
-  left: 24px;
-  z-index: 50;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 56px;
-  height: 56px;
-  background: var(--color-white);
-  border-radius: var(--radius-pill);
-  box-shadow: 0px 2px 8px rgba(0,0,0,0.1);
-  color: var(--color-black);
-  transition: transform 0.2s ease;
-}
-.back-btn:hover { transform: scale(1.08); }
-.back-btn:active { transform: scale(0.97); }
-
-/* ===== Home link ===== */
-.home-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  color: var(--color-gray-700);
-  transition: color 0.2s ease;
-}
-.home-link .text-l { font-size: 18px; line-height: 26px; }
-.home-link:hover { color: var(--color-black); }
-
-/* ===== Contact chips ===== */
-.contacts {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 20px;
-  align-items: center;
-  justify-content: center;
-}
-.contact-chip {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 12px 24px;
-  border-radius: var(--radius-pill);
-  background: var(--color-gray-100);
-  color: var(--color-black);
-  font-size: 18px;
-  line-height: 26px;
-  white-space: nowrap;
-  transition: background-color 0.2s ease;
-}
-.contact-chip:hover { background: var(--color-gray-200); }
-
-/* ===== Cover zoom-on-hover (использовано и на витрине, и в "других проектах") ===== */
-.case-cover {
-  position: relative;
-  border-radius: var(--radius-l);
-  overflow: hidden;
-  display: block;
-  background: var(--color-gray-100);
-}
-.case-cover img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
-}
-.case-cover:hover img { transform: scale(1.05); }
-
-/* ===================================================== */
-/* ===================  ВИТРИНА  ======================== */
-/* ===================================================== */
-
-.portfolio-page {
-  padding: 96px 24px 140px;
-  display: flex;
-  justify-content: center;
-}
-.portfolio-content {
-  width: 100%;
-  max-width: var(--text-width);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 128px;
-}
-
-.hero-block {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 52px;
-  width: 100%;
-}
-.hero-content {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 32px;
-  width: 100%;
-}
-.photo-container {
-  width: 264px;
-  height: 264px;
-  position: relative;
-}
-.photo-surface {
-  position: absolute;
-  left: 25px;
-  top: 16px;
-  width: 200px;
-  height: 209px;
-  background: var(--color-gray-100);
-  border-radius: 32px;
-  transform: rotate(-4deg);
-}
-.photo-frame {
-  position: absolute;
-  left: 43px;
-  top: 30px;
-  width: 200px;
-  height: 209px;
-  border-radius: 32px;
-  transform: rotate(2deg);
-  box-shadow: 0px 4px 20px rgba(0,0,0,0.25);
-  background: var(--color-gray-100);
-}
-/* Обрезка картинки под скругление вынесена в отдельный вложенный слой,
-   чтобы box-shadow родителя не задевался маской (иначе тень пропадает). */
-.photo-frame-clip {
-  width: 100%;
-  height: 100%;
-  border-radius: inherit;
-  overflow: hidden;
-  /* фикс бага Safari: overflow:hidden + border-radius + transform иногда
-     обрезают скруглённые уголки неточно, особенно на маленьких размерах.
-     Маска вместо overflow-clip решает проблему во всех браузерах. */
-  -webkit-mask-image: -webkit-radial-gradient(circle, #fff 100%, #000 100%);
-  mask-image: radial-gradient(circle, #fff 100%, #000 100%);
-}
-.photo-frame img { width: 100%; height: 100%; object-fit: cover; border-radius: inherit; display: block; }
-
-.intro { display: flex; flex-direction: column; gap: 24px; text-align: center; width: 100%; }
-.intro .h1 { }
-.intro a { text-decoration: underline; }
-
-.cases-list {
-  display: flex;
-  flex-direction: column;
-  gap: 80px;
-  width: 100%;
-}
-.case-item { display: flex; flex-direction: column; gap: 24px; width: 100%; }
-.case-item .case-cover { aspect-ratio: 800 / 569; }
-.case-item .case-desc { display: flex; flex-direction: column; gap: 8px; }
-.case-item .case-desc .title { color: var(--color-black); font-size: 24px; line-height: 32px; font-weight: 600; }
-
-.about-me { display: flex; flex-direction: column; gap: 32px; width: 100%; }
-.about-me .skills { display: flex; flex-direction: column; gap: 16px; }
-.about-me ul { list-style: disc; padding-left: 27px; }
-
-/* ===================================================== */
-/* ===================  СТРАНИЦА КЕЙСА  ================= */
-/* ===================================================== */
-
-.case-page {
-  padding: 96px 24px 140px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 64px;
-}
-.case-content {
-  width: 100%;
-  max-width: var(--content-width);
-  display: flex;
-  flex-direction: column;
-  gap: 96px;
-}
-
-.case-hero { display: flex; flex-direction: column; gap: 64px; width: 100%; }
-.case-hero .case-cover { width: 100%; }
-
-.case-section { display: flex; flex-direction: column; gap: 32px; width: 100%; }
-.case-section .h2 { max-width: var(--text-width); }
-.section-groups { display: flex; flex-direction: column; gap: 64px; width: 100%; }
-.section-group { display: flex; flex-direction: column; gap: 32px; width: 100%; }
-.section-group-text { display: flex; flex-direction: column; gap: 16px; max-width: var(--text-width); }
-.section-group p.text-l,
-.case-section > p.text-l,
-.section-group-text .text-l,
-.section-group ul.text-l { color: var(--color-gray-700); max-width: var(--text-width); }
-
-.case-image { width: 100%; }
-.case-image.is-full { }
-
-/* Task / list-heavy sections that use a narrower column */
-.task-groups { display: flex; flex-direction: column; gap: 32px; }
-.task-group { display: flex; flex-direction: column; gap: 16px; max-width: var(--text-width); width: 100%; }
-
-/* Other works block */
-.other-works { display: flex; flex-direction: column; align-items: flex-start; gap: 32px; width: 100%; }
-.other-works-grid { display: flex; gap: 40px; width: 100%; }
-.other-work-card { display: flex; flex-direction: column; gap: 24px; flex: 1; }
-.other-work-card .case-cover { aspect-ratio: 480 / 341; }
-.other-work-card .desc { display: flex; flex-direction: column; gap: 8px; }
-
-.case-page .home-link { margin-top: 0; }
-
-hr.spacer { border: none; }
-
-/* ===================================================== */
-/* =======================  АДАПТИВ  ==================== */
-/* ===================================================== */
-
-/* ---------- ПЛАНШЕТ: 600–1023px (ориентир — фрейм 744px) ---------- */
-@media (min-width: 600px) and (max-width: 1023px) {
-
-  .case-page, .portfolio-page { padding-left: 40px; padding-right: 40px; padding-top: 84px; padding-bottom: 112px; }
-
-  .h1 { font-size: 34px; line-height: 42px; }
-  .h2 { font-size: 27px; line-height: 34px; }
-  .h3 { font-size: 21px; line-height: 28px; }
-  .text-l, .section-group p.text-l, .case-section > p.text-l, .section-group-text .text-l, .section-group ul.text-l { font-size: 16px; line-height: 24px; }
-  .text-l-medium { font-size: 16px; line-height: 24px; }
-  .text-m { font-size: 14px; line-height: 22px; }
-
-  .portfolio-content { gap: 100px; }
-  .hero-block { gap: 40px; }
-  .hero-content { gap: 28px; }
-  .cases-list { gap: 64px; }
-  .case-item { gap: 20px; }
-  .about-me { gap: 28px; }
-  .about-me .skills { gap: 14px; }
-
-  .photo-container { width: 224px; height: 224px; }
-  .photo-surface { left: 21px; top: 14px; width: 170px; height: 178px; border-radius: 22px; }
-  .photo-frame { left: 37px; top: 26px; width: 170px; height: 178px; border-radius: 22px; }
-
-  .contacts { gap: 14px; }
-  .contact-chip { padding: 10px 20px; font-size: 16px; line-height: 24px; }
-
-  .case-content { gap: 72px; }
-  .case-hero { gap: 48px; }
-  .case-section { gap: 28px; }
-  .section-groups { gap: 48px; }
-  .section-group { gap: 28px; }
-  .section-group-text { gap: 14px; }
-  .task-groups { gap: 28px; }
-  .task-group { gap: 14px; }
-  .other-works { gap: 28px; }
-  .other-works-grid { gap: 28px; }
-  .other-work-card { gap: 20px; }
-  .other-work-card .desc { gap: 6px; }
-
-  .back-btn { width: 52px; height: 52px; top: 20px; left: 20px; }
-  .home-link { gap: 4px; }
-}
-
-/* ---------- МОБИЛКА: ≤599px (ориентир — фрейм 390px) ---------- */
-@media (max-width: 599px) {
-
-  .case-page, .portfolio-page { padding-left: 20px; padding-right: 20px; padding-top: 76px; padding-bottom: 88px; }
-
-  .h1 { font-size: 26px; line-height: 32px; }
-  .h2 { font-size: 21px; line-height: 27px; }
-  .h3 { font-size: 17px; line-height: 23px; }
-  .text-l, .section-group p.text-l, .case-section > p.text-l, .section-group-text .text-l, .section-group ul.text-l { font-size: 14px; line-height: 20px; }
-  .text-l-medium { font-size: 15px; line-height: 21px; }
-  .text-m { font-size: 13px; line-height: 18px; }
-
-  .portfolio-content { gap: 64px; }
-  .hero-block { gap: 24px; }
-  .hero-content { gap: 18px; }
-  .intro { gap: 14px; }
-  .cases-list { gap: 40px; }
-  .case-item { gap: 12px; }
-  .case-item .case-desc { gap: 6px; }
-  .about-me { gap: 18px; }
-  .about-me .skills { gap: 10px; }
-  ul li { margin-bottom: 6px; }
-
-  .photo-container { width: 160px; height: 160px; }
-  .photo-surface { left: 15px; top: 10px; width: 122px; height: 127px; border-radius: 16px; }
-  .photo-frame { left: 26px; top: 18px; width: 122px; height: 127px; border-radius: 16px; }
-
-  .contacts { gap: 10px; row-gap: 10px; }
-  .contact-chip { padding: 8px 16px; font-size: 14px; line-height: 20px; }
-
-  .case-content { gap: 48px; }
-  .case-hero { gap: 32px; }
-  .case-section { gap: 20px; }
-  .section-groups { gap: 32px; }
-  .section-group { gap: 20px; }
-  .section-group-text { gap: 10px; }
-  .task-groups { gap: 20px; }
-  .task-group { gap: 10px; }
-  .other-works { gap: 20px; }
-  .other-works-grid { flex-direction: column; gap: 32px; }
-  .other-work-card { gap: 14px; }
-  .other-work-card .desc { gap: 4px; }
-
-  .back-btn { width: 48px; height: 48px; top: 20px; left: 20px; }
-  .icon-arrow { width: 20px; height: 20px; }
-  .home-link { gap: 4px; }
-  .home-link .text-l { font-size: 14px; line-height: 20px; }
-}
-
-</style>
-<!-- Yandex.Metrika counter -->
-<script type="text/javascript">
-    (function(m,e,t,r,i,k,a){
-        m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
-        m[i].l=1*new Date();
-        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
-        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
-    })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=112100599', 'ym');
-    ym(112100599, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
-</script>
-<noscript><div><img src="https://mc.yandex.ru/watch/112100599" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
-<!-- /Yandex.Metrika counter -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script src="theme.js"></script>
+  <title>Кейсы — Ваге Цатурян</title>
+  <link rel="stylesheet" href="fonts/inter.css">
+  <link rel="stylesheet" href="portfolio.css">
+  <link rel="stylesheet" href="case-reveal.css">
+  <link rel="stylesheet" href="crm-cover.css">
+  <script defer src="crm-cover.js"></script>
+  <link rel="stylesheet" href="company-motion.css">
+  <link rel="stylesheet" href="hero-tv.css">
+  <link rel="stylesheet" href="hero-tv-arrival.css">
+  <link rel="stylesheet" href="hero-remote.css">
+  <script>
+    (() => {
+      const navigation = performance.getEntriesByType("navigation")[0];
+      if (matchMedia("(prefers-reduced-motion: reduce)").matches ||
+          navigation?.type === "back_forward" || location.hash || document.hidden) return;
+      const root = document.documentElement;
+      root.classList.add("hero-arrival");
+      setTimeout(() => {
+        if (!root.classList.contains("hero-arrival-running")) root.classList.remove("hero-arrival");
+      }, 2600);
+    })();
+  </script>
+  <script defer src="portfolio.js"></script>
+  <script defer src="case-return.js"></script>
+  <script defer src="case-reveal.js"></script>
+  <script defer src="company-motion.js"></script>
+  <script defer src="hero-signature.js"></script>
+  <script defer src="assets/hero-tv-turn-index.js"></script>
+  <script defer src="hero-tv.js"></script>
+  <link rel="stylesheet" href="doctor-cover.css">
+  <script>if ("IntersectionObserver" in window && "decode" in HTMLImageElement.prototype) document.documentElement.classList.add("doctor-cover-motion");</script>
+  <script defer src="doctor-cover.js"></script>
+  <link rel="stylesheet" href="avito-cover.css">
+  <script defer src="avito-cover.js"></script>
+  <link rel="stylesheet" href="travel-cover.css">
+  <script>if ("IntersectionObserver" in window && "decode" in HTMLImageElement.prototype) document.documentElement.classList.add("travel-cover-motion");</script>
+  <script defer src="travel-cover.js"></script>
+  <link rel="stylesheet" href="theme.css">
 </head>
-<body data-page="index">
-
-<main class="portfolio-page">
-  <div class="portfolio-content">
-
-    <!-- HERO -->
-    <section class="hero-block">
-      <div class="hero-content">
-        <div class="photo-container">
-          <div class="photo-surface"></div>
-          <div class="photo-frame">
-            <div class="photo-frame-clip">
-              <div class="img-box" style="width:100%;height:100%;border-radius:inherit;">
-                <img src="images/photo.jpg" alt="Фото Ваге Цатуряна" loading="lazy">
-                <div class="img-placeholder">Секция «Моё фото» в Figma →<br>images/photo.jpg</div>
+<body style="background:rgba(255,255,255,1)">
+  <svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs>
+  <filter id="signature-clear" color-interpolation-filters="sRGB">
+    <feComponentTransfer><feFuncA type="linear" slope="1.02" intercept="-0.02"/></feComponentTransfer>
+  </filter>
+</defs></svg>
+  <main class="canvas-shell" aria-label="Кейсы">
+    <div class="canvas canvas-with-sticky-tabs" style="width:1280px;background:rgba(255,255,255,1)">
+      <div class="layer portfolio-frame" style="left:80px;width:1120px"><div class="layer portfolio-main" style="left:0px;top:0px;width:1120px"><div class="layer portfolio-hero" style="left:0px;top:0px;width:1120px"><div class="layer" style="left:0px;top:0px;width:1120px;height:510px"><header class="layer hero-arrival-content" style="left:0px;top:0px;width:1120px;height:112px"><a class="layer nav-link brand-link hero-signature" href="index.html" aria-label="На главную" style="left:0px;top:0px;width:293px;height:112px"><img class="layer graphic" src="assets/brand-signature-detail.png" alt="" style="left:0px;top:0px;width:293px;height:112px;filter:url(#signature-clear)" draggable="false"></a><div class="layer hero-copy-column hero-contacts">
+          <button type="button" class="contact-control" data-missing="Telegram">Telegram<svg class="contact-icon " aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M8 6h10v10"/></svg></button>
+          <button type="button" class="contact-control" data-missing="Linkedin">Linkedin<svg class="contact-icon " aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M8 6h10v10"/></svg></button>
+          <button type="button" class="contact-control" data-copy-mail="vagetsaturyan@gmail.com" aria-label="Скопировать адрес почты"><span class="contact-idle">Mail</span><svg class="contact-icon " aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M15 6V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h1"/></svg><span class="contact-copy-feedback" aria-hidden="true"><svg class="contact-check" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8.5 12 2.4 2.5 4.7-5"/></svg><span>copied</span></span></button>
+          <button type="button" class="contact-control" data-missing="CV">CV<svg class="contact-icon " aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M8 6h10v10"/></svg></button>
+          <button class="theme-toggle" type="button" hidden></button>
+        </div></header>
+      <div class="layer hero-tv" data-state="off">
+        <canvas class="hero-tv-turn" width="650" height="632" aria-hidden="true"></canvas>
+        <div class="hero-tv-rotor">
+          <div class="hero-tv-face hero-tv-face--left" aria-hidden="true"></div>
+          <div class="hero-tv-face hero-tv-face--right" aria-hidden="true"></div>
+          <div class="hero-tv-face hero-tv-face--top" aria-hidden="true"></div>
+          <div class="hero-tv-face hero-tv-face--bottom" aria-hidden="true"></div>
+          <div class="hero-tv-face hero-tv-face--back" aria-hidden="true"></div>
+          <div class="hero-tv-front">
+            <img class="hero-tv-body" src="assets/hero-panasonic-tv.png" alt="Винтажный телевизор Panasonic" width="348" height="339" draggable="false">
+            <div class="hero-tv-screen" aria-hidden="true">
+              <div class="hero-tv-picture">
+                <canvas class="hero-tv-static" width="256" height="192"></canvas>
+                <img class="hero-tv-channel hero-tv-portrait" src="assets/hero-tv-portrait.jpg" alt="" draggable="false">
+                <img class="hero-tv-channel" src="assets/hero-tv-mib.webp" data-tv-video-src="assets/hero-tv-mib.mp4" alt="" draggable="false" hidden>
+                <img class="hero-tv-channel" src="assets/hero-tv-pimp-my-ride.webp" data-tv-video-src="assets/hero-tv-pimp-my-ride.mp4" alt="" draggable="false" hidden>
+                <img class="hero-tv-channel" src="assets/hero-tv-glamorous.webp" data-tv-video-src="assets/hero-tv-glamorous.mp4" alt="" draggable="false" hidden>
+                <img class="hero-tv-channel" src="assets/hero-tv-scary-movie.webp" data-tv-video-src="assets/hero-tv-scary-movie.mp4" alt="" draggable="false" hidden>
+                <img class="hero-tv-channel" src="assets/hero-tv-x-men.webp" data-tv-video-src="assets/hero-tv-x-men.mp4" alt="" draggable="false" hidden>
+                <img class="hero-tv-channel" src="assets/hero-tv-pole-chudes.webp" data-tv-video-src="assets/hero-tv-pole-chudes.mp4" alt="" draggable="false" hidden>
+                <img class="hero-tv-channel" src="assets/hero-tv-give-it-to-me.webp" data-tv-video-src="assets/hero-tv-give-it-to-me.mp4" alt="" draggable="false" hidden>
+                <img class="hero-tv-channel" src="assets/hero-tv-predator.webp" data-tv-video-src="assets/hero-tv-predator.mp4" alt="" draggable="false" hidden>
+                <video class="hero-tv-channel hero-tv-video" preload="none" playsinline muted disablepictureinpicture disableremoteplayback hidden></video>
               </div>
+              <canvas class="hero-tv-noise" width="192" height="144"></canvas>
+              <div class="hero-tv-sweep"></div>
+              <span class="hero-tv-channel-number" hidden></span>
             </div>
+            <span class="hero-tv-light" aria-hidden="true"></span>
+            <button class="hero-tv-power" type="button" aria-label="Питание телевизора" aria-pressed="false" hidden></button>
           </div>
         </div>
-        <div class="intro">
-          <p class="h1">Ваге Цатурян</p>
-          <p class="text-l">Продуктовый дизайнер с опытом 2 года. Успел поработать в медтех-компании <a href="https://medrocket.me/" target="_blank" rel="noopener">МедРокет</a>, где занимался редизайном B2B-CRM, улучшал юзабилити внутренних десктоп-инструментов и создавал дизайн-концепции для других продуктов компании. Проектирую интерфейсы для web и mobile.</p>
+      </div>
+      <div class="hero-remote hero-arrival-content">
+        <div class="hero-side-controls">
+          <button class="hero-remote-toggle" type="button" aria-label="Пульт телевизора" aria-expanded="false" aria-controls="hero-remote-panel">
+            <img src="assets/hero-remote-launcher.png" width="52" height="52" alt="" draggable="false">
+          </button>
+          <button class="hero-tv-sound" type="button" aria-label="Звук телевизора" aria-pressed="false" data-tv-sound>
+            <img class="hero-tv-sound-on" src="assets/hero-tv-sound-on.png" width="30" height="30" alt="" draggable="false">
+            <img class="hero-tv-sound-muted" src="assets/hero-tv-sound-muted.png" width="30" height="30" alt="" draggable="false">
+          </button>
+        </div>
+        <div class="hero-remote-panel" id="hero-remote-panel" role="group" aria-label="Кнопки пульта телевизора" inert>
+          <div class="hero-remote-body">
+            <img class="hero-remote-image" src="assets/hero-tv-remote.png" width="130" height="396" alt="" draggable="false">
+            <button class="hero-remote-key" type="button" aria-label="Питание телевизора" data-tv-power aria-pressed="false" style="--key-x:28.40%;--key-y:15.73%" disabled></button>
+            <button class="hero-remote-key hero-remote-key--sound" type="button" aria-label="Звук телевизора" data-tv-sound aria-pressed="false" style="--key-x:72.87%;--key-y:17.42%;--key-height:18px" disabled></button>
+            <button class="hero-remote-key" type="button" aria-label="Увеличить громкость" data-tv-volume="1" style="--key-x:50.64%;--key-y:25.02%;--key-height:25px" disabled></button>
+            <button class="hero-remote-key" type="button" aria-label="Уменьшить громкость" data-tv-volume="-1" style="--key-x:50.64%;--key-y:31.59%;--key-height:25px" disabled></button>
+            <button class="hero-remote-key" type="button" aria-label="Следующий канал" data-tv-step="1" style="--key-x:72.87%;--key-y:25.02%;--key-height:25px" disabled></button>
+            <button class="hero-remote-key" type="button" aria-label="Предыдущий канал" data-tv-step="-1" style="--key-x:72.87%;--key-y:31.59%;--key-height:25px" disabled></button>
+            <button class="hero-remote-key" type="button" aria-label="Канал 1" data-tv-channel="1" style="--key-x:28.40%;--key-y:39.53%" disabled></button>
+            <button class="hero-remote-key" type="button" aria-label="Канал 2" data-tv-channel="2" style="--key-x:50.64%;--key-y:39.53%" disabled></button>
+            <button class="hero-remote-key" type="button" aria-label="Канал 3" data-tv-channel="3" style="--key-x:72.87%;--key-y:39.53%" disabled></button>
+            <button class="hero-remote-key" type="button" aria-label="Канал 4" data-tv-channel="4" style="--key-x:28.40%;--key-y:46.98%" disabled></button>
+            <button class="hero-remote-key" type="button" aria-label="Канал 5" data-tv-channel="5" style="--key-x:50.64%;--key-y:46.98%" disabled></button>
+            <button class="hero-remote-key" type="button" aria-label="Канал 6" data-tv-channel="6" style="--key-x:72.87%;--key-y:46.98%" disabled></button>
+            <button class="hero-remote-key" type="button" aria-label="Канал 7" data-tv-channel="7" style="--key-x:28.40%;--key-y:54.37%" disabled></button>
+            <button class="hero-remote-key" type="button" aria-label="Канал 8" data-tv-channel="8" style="--key-x:50.64%;--key-y:54.37%" disabled></button>
+            <button class="hero-remote-key" type="button" aria-label="Канал 9" data-tv-channel="9" style="--key-x:72.87%;--key-y:54.37%" disabled></button>
+            <button class="hero-remote-key" type="button" aria-label="Канал 0" data-tv-channel="0" style="--key-x:50.64%;--key-y:61.83%" disabled></button>
+          </div>
+          <span class="contact-announcement" data-tv-announcement role="status"></span>
         </div>
       </div>
-
-      <div class="contacts">
-        <a class="contact-chip" href="https://t.me/vageshhh" target="_blank" rel="noopener">Telegram</a>
-        <a class="contact-chip" href="https://www.linkedin.com/in/vage-tsaturyan/" target="_blank" rel="noopener">Linkedin</a>
-        <a class="contact-chip" href="mailto:vagetsaturyan@gmail.com">vagetsaturyan@gmail.com</a>
-        <a class="contact-chip" href="https://drive.google.com/file/d/1VmRIDcNzgA7agAhWiN5c5B2Fqb9iZSYX/view?usp=drive_link" target="_blank" rel="noopener">CV</a>
-      </div>
-    </section>
-
-    <!-- CASES -->
-    <section class="cases-list">
-
-      <a class="case-item" href="case-crm.html" onclick="sessionStorage.setItem('restoreScroll','1')">
-        <div class="case-cover img-box">
-          <img src="images/cover-crm.png" alt="Обложка кейса CRM для менеджеров" loading="lazy">
-          <div class="img-placeholder">Фрейм «обложка» (case1) на витрине →<br>images/cover-crm.png</div>
-        </div>
-        <div class="case-desc">
-          <p class="title">Как я упростил CRM для менеджеров (B2B)</p>
-          <p class="text-l">Новый дизайн помогает менеджеру быстро находить ключевые показатели и фиксировать взаимодействия, напрямую влияя на бизнес-метрики через сокращение среднего времени проработки клиента</p>
-        </div>
-      </a>
-
-      <a class="case-item" href="case-prodoctorov.html" onclick="sessionStorage.setItem('restoreScroll','1')">
-        <div class="case-cover img-box">
-          <img src="images/cover-prodoctorov.png" alt="Обложка кейса ПроДокторов" loading="lazy">
-          <div class="img-placeholder">Фрейм «обложка» (case2) на витрине →<br>images/cover-prodoctorov.png</div>
-        </div>
-        <div class="case-desc">
-          <p class="title">Как я сократил сценарий записи к врачу в 2 раза</p>
-          <p class="text-l">Новое решение позволяет выбрать врача и записаться прямо с карты, сократив путь пользователя с 11 до 6 шагов, а среднее время прохождения сценария — с 1:59 до 29 секунд.</p>
-        </div>
-      </a>
-
-      <a class="case-item" href="case-tbank.html" onclick="sessionStorage.setItem('restoreScroll','1')">
-        <div class="case-cover img-box">
-          <img src="images/cover-tbank.png" alt="Обложка кейса совместных поездок в Т-банке" loading="lazy">
-          <div class="img-placeholder">Фрейм «обложка» (case3) на витрине →<br>images/cover-tbank.png</div>
-        </div>
-        <div class="case-desc">
-          <p class="title">Организация совместных поездок в Т-банке</p>
-          <p class="text-l">С помощью Claude спроектировал и протестировал функционал совместных поездок, который объединяет планирование, сбор средств и контроль общих расходов внутри приложения на протяжении всей поездки. В сценарий также интегрированы существующие возможности и сервисы экосистемы Т-Банка.</p>
-        </div>
-      </a>
-
-    </section>
-
-    <!-- ABOUT ME -->
-    <section class="about-me">
-      <p class="h2">Немного обо мне</p>
-      <div class="skills text-l">
-        <ul>
-          <li>Уверенно взаимодействую с людьми: в студенчестве занимался поиском и перепродажей одежды под запросы клиентов, что помогло развить эмпатию и способность легко находить общий язык</li>
-        </ul>
-        <ul>
-          <li>Активно применяю AI-инструменты для оптимизации рутинных задач: ChatGPT, Gemini (копирайтинг, генерация контента, ресёрч); Claude, Lovable (проектирование, кликабельные прототипы)</li>
-        </ul>
-        <ul>
-          <li>Базовые навыки в 3D-моделировании: могу создавать low-poly модели в Blender для концептов и визуализаций</li>
-        </ul>
-      </div>
-    </section>
-
-    <div class="contacts">
-      <a class="contact-chip" href="https://t.me/vageshhh" target="_blank" rel="noopener">Telegram</a>
-      <a class="contact-chip" href="https://www.linkedin.com/in/vage-tsaturyan/" target="_blank" rel="noopener">Linkedin</a>
-      <a class="contact-chip" href="mailto:vagetsaturyan@gmail.com">vagetsaturyan@gmail.com</a>
-      <a class="contact-chip" href="https://drive.google.com/file/d/1VmRIDcNzgA7agAhWiN5c5B2Fqb9iZSYX/view?usp=drive_link" target="_blank" rel="noopener">CV</a>
+      </div><div class="layer hero-arrival-content portfolio-intro" style="left:0px;width:1120px"><h1 class="layer text-layer" style="left:0px;top:0px;width:391px;height:108px;font-size:32px;font-weight:500;letter-spacing:0px;line-height:36px;color:rgba(35,35,35,1);text-align:left"><span style="font-size:32px;font-weight:500;letter-spacing:0px;line-height:36px;color:rgba(35,35,35,1)">Привет!
+Я — Ваге Цатурян, 
+продуктовый дизайнер</span></h1><div class="layer text-layer hero-copy-column" style="top:0px;height:108px;font-size:18px;font-weight:500;letter-spacing:0px;line-height:26px;color:rgba(35,35,35,1);text-align:left"><span style="font-size:18px;font-weight:500;letter-spacing:0px;line-height:26px;color:rgba(35,35,35,1)">Проектирую интерфейсы для сложных масштабируемых цифровых продуктов. Нахожу точки роста и применяю data-driven подход, чтобы создавать понятный дизайн для пользователей и влиять на рост бизнеса.</span></div></div></div><div class="layer hero-arrival-content portfolio-sections" style="left:0px;width:1120px"><div class="layer sticky-tabs-rail" style="left:-80px;top:5px;width:1280px">
+    <span id="portfolio-section" aria-hidden="true"></span>
+    <div class="sticky-tabs-bar" style="height:82px">
+      <nav class="layer" id="portfolio-tabs" aria-label="Разделы портфолио" style="left:80px;top:-5px;width:1120px;height:71px;--tabs-stroke:inset 0 1px rgba(227,227,227,1)">
+        <span class="section-indicator" aria-hidden="true"></span>
+        <a class="layer nav-link section-tab" href="index.html" data-section="cases" aria-label="Кейсы" style="left:0px;top:21px;width:92px;height:50px;border-radius:40px" aria-current="page"><div class="layer text-layer" style="left:18px;top:12px;width:56px;height:26px;font-size:18px;font-weight:400;letter-spacing:0px;line-height:26px;text-align:left;white-space:pre"><span style="font-size:18px;font-weight:400;letter-spacing:0px;line-height:26px">Кейсы</span></div></a><a class="layer nav-link section-tab" href="index.html?section=ui-concepts" data-section="ui-concepts" aria-label="UI-концепты" style="left:96px;top:21px;width:148px;height:50px;border-radius:40px"><div class="layer text-layer" style="left:18px;top:12px;width:112px;height:26px;font-size:18px;font-weight:400;letter-spacing:0px;line-height:26px;text-align:left;white-space:pre"><span style="font-size:18px;font-weight:400;letter-spacing:0px;line-height:26px">UI-концепты</span></div></a><a class="layer nav-link section-tab" href="index.html?section=about" data-section="about" aria-label="Обо мне" style="left:248px;top:21px;width:111px;height:50px;border-radius:40px"><div class="layer text-layer" style="left:18px;top:12px;width:75px;height:26px;font-size:18px;font-weight:400;letter-spacing:0px;line-height:26px;text-align:left;white-space:pre"><span style="font-size:18px;font-weight:400;letter-spacing:0px;line-height:26px">Обо мне</span></div></a>
+      </nav>
     </div>
-
   </div>
-</main>
+<div class="layer portfolio-panel" data-section="cases" style="left:0px;width:1120px;height:2380px"><div class="layer case-preview" style="left:0px;top:0px;width:1120px;height:535px"><a class="layer nav-link case-card" href="crm.html" aria-label="Медрокет ∙ Как я упростил CRM для менеджеров (B2B)"><div class="layer" style="left:0px;top:0px;width:1120px;height:535px"><div class="layer" style="left:0px;top:0px;width:340px;height:162px"><h3 class="layer text-layer" style="left:0px;top:0px;width:340px;height:64px;font-size:24px;font-weight:600;letter-spacing:0px;line-height:32px;color:rgba(35,35,35,1);text-align:left"><span style="font-size:24px;font-weight:600;letter-spacing:0px;line-height:32px;color:rgba(35,35,35,1)">Медрокет ∙ Как я упростил CRM для менеджеров (B2B)</span></h3><div class="layer text-layer" style="left:0px;top:84px;width:340px;height:78px;font-size:18px;font-weight:400;letter-spacing:0px;line-height:26px;color:rgba(35,35,35,1);text-align:left"><span style="font-size:18px;font-weight:400;letter-spacing:0px;line-height:26px;color:rgba(35,35,35,1)">Оптимизировал страницу клиента, выделил важные показатели и автоматизировал ручные операции</span></div></div><div class="layer case-cover" style="left:368px;top:0px;width:752px;height:535px;border-radius:20px"><div class="crm-cover-art"><img src="assets/crm/case-cover-1120.webp" srcset="assets/crm/case-cover-720.webp 720w, assets/crm/case-cover-1120.webp 1120w, assets/crm/case-cover-2240.webp 2240w, assets/crm/case-cover-3360.webp 3360w, assets/crm/case-cover-4480.webp 4480w" sizes="(max-resolution: 1.05dppx) and (max-width: 1279px) 117.5vw, (max-resolution: 1.05dppx) 1504px, (max-width: 1279px) 58.75vw, 752px" alt="" loading="lazy" draggable="false"><video class="crm-cover-video" data-crm-cover-motion data-src="assets/crm-cover-scene-camera-1504-60fps.mp4" muted loop playsinline preload="none" aria-hidden="true"></video></div></div></div></a>
+<ul class="case-metrics" aria-label="Метрики кейса" style="--case-description-end:162px">
+<li class="case-metric"><span>Время работы с клиентом <strong>−37%</strong></span></li>
+<li class="case-metric"><span>Time-to-task <strong>−50%</strong></span></li>
+</ul>
+</div><div class="layer case-preview" style="left:0px;top:615px;width:1120px;height:535px"><a class="layer nav-link case-card" href="doctor.html" aria-label="Медрокет ∙ Как я сократил сценарий записи к врачу через карту"><div class="layer" style="left:0px;top:0px;width:1120px;height:535px"><div class="layer" style="left:0px;top:0px;width:340px;height:194px"><h3 class="layer text-layer" style="left:0px;top:0px;width:340px;height:96px;font-size:24px;font-weight:600;letter-spacing:0px;line-height:32px;color:rgba(35,35,35,1);text-align:left"><span style="font-size:24px;font-weight:600;letter-spacing:0px;line-height:32px;color:rgba(35,35,35,1)">Медрокет ∙ Как я сократил сценарий записи к врачу через карту</span></h3><div class="layer text-layer" style="left:0px;top:116px;width:340px;height:78px;font-size:18px;font-weight:400;letter-spacing:0px;line-height:26px;color:rgba(35,35,35,1);text-align:left"><span style="font-size:18px;font-weight:400;letter-spacing:0px;line-height:26px;color:rgba(35,35,35,1)">Переработал сценарий с фокусом на карточку врача и реализовал просмотр отзывов без лишних кликов</span></div></div><div class="layer case-cover" style="left:368px;top:0px;width:752px;height:535px;border-radius:20px"><div class="doctor-cover-art" aria-hidden="true">
+<img class="doctor-cover-image doctor-cover-fallback" src="assets/cover-doctor-export-1440.png" alt="" loading="lazy" draggable="false">
+<img class="doctor-cover-image doctor-cover-background" data-src="assets/doctor-cover-bg.webp" alt="" draggable="false">
+<div class="doctor-cover-phone doctor-cover-right">
+<img class="doctor-cover-image" data-src="assets/doctor-cover-right.webp" alt="" draggable="false">
+<video class="doctor-cover-screen" muted loop playsinline preload="none">
+  <source type="video/webm; codecs=&quot;vp09.01.31.08&quot;" data-src="assets/doctor-booking-home-1x.webm" data-src-retina="assets/doctor-booking-home-2x.webm">
+  <source type="video/mp4" data-src="assets/doctor-booking-home-1x.mp4" data-src-retina="assets/doctor-booking-home-2x.mp4">
+</video>
+</div>
+<div class="doctor-cover-phone doctor-cover-left">
+<img class="doctor-cover-image" data-src="assets/doctor-cover-left.webp" alt="" draggable="false">
+<video class="doctor-cover-screen" muted loop playsinline preload="none">
+  <source type="video/webm; codecs=&quot;vp09.01.31.08&quot;" data-src="assets/doctor-review-search-home-1x.webm" data-src-retina="assets/doctor-review-search-home-2x.webm">
+  <source type="video/mp4" data-src="assets/doctor-review-search-home-1x.mp4" data-src-retina="assets/doctor-review-search-home-2x.mp4">
+</video>
+</div>
+</div></div></div></a>
+<ul class="case-metrics" aria-label="Метрики кейса" style="--case-description-end:194px">
+<li class="case-metric"><span>User flow <strong>11 → 6 шагов</strong></span></li>
+<li class="case-metric"><span>Time-to-task <strong>2 мин. → 29 сек.</strong></span></li>
+</ul>
+</div><div class="layer case-preview" style="left:0px;top:1230px;width:1120px;height:535px"><a class="layer nav-link case-card" href="avito.html" aria-label="Авито ∙ Редизайн главного экрана категории «Работа»"><div class="layer" style="left:0px;top:0px;width:1120px;height:535px"><div class="layer" style="left:0px;top:0px;width:340px;height:188px"><h3 class="layer text-layer" style="left:0px;top:0px;width:340px;height:64px;font-size:24px;font-weight:600;letter-spacing:0px;line-height:32px;color:rgba(35,35,35,1);text-align:left"><span style="font-size:24px;font-weight:600;letter-spacing:0px;line-height:32px;color:rgba(35,35,35,1)">Авито ∙ Редизайн главного экрана категории «Работа»</span></h3><div class="layer text-layer" style="left:0px;top:84px;width:331px;height:104px;font-size:18px;font-weight:400;letter-spacing:0px;line-height:26px;color:rgba(35,35,35,1);text-align:left"><span style="font-size:18px;font-weight:400;letter-spacing:0px;line-height:26px;color:rgba(35,35,35,1)">Изменил структуру, объединив ключевые блоки в первом вьюпорте и добавив статусы с активностью работодателей</span></div></div><div class="layer case-cover" style="left:368px;top:0px;width:752px;height:535px;border-radius:20px"><div class="avito-cover-art" aria-hidden="true">
+<img class="avito-cover-still" src="assets/avito-shot-059-1120.webp" srcset="assets/avito-shot-059-720.webp 720w, assets/avito-shot-059-1120.webp 1120w, assets/avito-shot-059-2240.webp 2240w, assets/avito-shot-059-3360.webp 3360w, assets/avito-shot-059-4480.webp 4480w" sizes="(max-resolution: 1.05dppx) and (max-width: 1279px) 117.5vw, (max-resolution: 1.05dppx) 1504px, (max-width: 1279px) 58.75vw, 752px" alt="" loading="lazy" draggable="false">
+<div class="avito-cover-scene">
+<img class="avito-cover-phone" data-src="assets/avito-cover-phone.webp" alt="" draggable="false">
+<div class="avito-cover-body">
+<img class="avito-cover-scroll" data-src="assets/avito-cover-scroll-home-art.svg" alt="" draggable="false">
+<img class="avito-cover-gesture" data-src="assets/avito-cover-gesture.webp" alt="" draggable="false">
+</div>
+<img class="avito-cover-bezel" data-src="assets/avito-cover-bezel.webp" alt="" draggable="false">
+<img class="avito-cover-orbit" data-src="assets/avito-cover-orbit.webp" alt="" draggable="false">
+</div>
+</div></div></div></a>
+<ul class="case-metrics" aria-label="Метрики кейса" style="--case-description-end:188px">
+<li class="case-metric"><span>MAU <strong>+8%</strong></span></li>
+<li class="case-metric"><span>Retention <strong>+5 п.п.</strong></span></li>
+<li class="case-metric"><span>Time-to-task <strong>−17%</strong></span></li>
+<li class="case-metric"><span>CR в поиск <strong>+4 п.п.</strong></span></li>
+</ul>
+</div><div class="layer case-preview" style="left:0px;top:1845px;width:1120px;height:535px"><a class="layer nav-link case-card" href="travel.html" aria-label="Т-банк ∙ Организация совместных поездок"><div class="layer" style="left:0px;top:0px;width:1120px;height:535px"><div class="layer" style="left:0px;top:0px;width:340px;height:188px"><h3 class="layer text-layer" style="left:0px;top:0px;width:340px;height:64px;font-size:24px;font-weight:600;letter-spacing:0px;line-height:32px;color:rgba(35,35,35,1);text-align:left"><span style="font-size:24px;font-weight:600;letter-spacing:0px;line-height:32px;color:rgba(35,35,35,1)">Т-банк ∙ Организация совместных поездок</span></h3><div class="layer text-layer" style="left:0px;top:84px;width:331px;height:104px;font-size:18px;font-weight:400;letter-spacing:0px;line-height:26px;color:rgba(35,35,35,1);text-align:left"><span style="font-size:18px;font-weight:400;letter-spacing:0px;line-height:26px;color:rgba(35,35,35,1)">Спроектировал функционал совместных поездок для контроля общих расходов на протяжении всей поездки</span></div></div><div class="layer case-cover" style="left:368px;top:0px;width:752px;height:535px;border-radius:20px"><div class="travel-cover-art" aria-hidden="true">
+<img class="travel-cover-layer travel-cover-fallback" src="assets/tbank-shot-080-1120.webp" srcset="assets/tbank-shot-080-720.webp 720w, assets/tbank-shot-080-1120.webp 1120w, assets/tbank-shot-080-2240.webp 2240w, assets/tbank-shot-080-3360.webp 3360w, assets/tbank-shot-080-4480.webp 4480w" sizes="(max-resolution: 1.05dppx) and (max-width: 1279px) 117.5vw, (max-resolution: 1.05dppx) 1504px, (max-width: 1279px) 58.75vw, 752px" alt="" loading="lazy" draggable="false">
+<div class="travel-cover-device travel-cover-right">
+<img class="travel-cover-layer" data-src="assets/tbank-cover-right.webp" alt="" draggable="false">
+<img class="travel-cover-screen" data-src="assets/tbank-cover-right-history-first.webp" alt="" draggable="false">
+<video class="travel-cover-screen travel-cover-screen--video" muted loop playsinline preload="none">
+  <source type="video/webm; codecs=&quot;vp09.01.31.08&quot;" data-src="assets/tbank-cover-right-history-home-1x.webm" data-src-retina="assets/tbank-cover-right-history-home-2x.webm">
+  <source type="video/mp4" data-src="assets/tbank-cover-right-history-home-1x.mp4" data-src-retina="assets/tbank-cover-right-history-home-2x.mp4">
+</video>
+</div>
+<div class="travel-cover-device travel-cover-left">
+<img class="travel-cover-layer" data-src="assets/tbank-cover-left.webp" alt="" draggable="false">
+<img class="travel-cover-screen" data-src="assets/tbank-cover-left-first.webp" alt="" draggable="false">
+<video class="travel-cover-screen travel-cover-screen--video" muted loop playsinline preload="none">
+  <source type="video/webm; codecs=&quot;vp09.01.31.08&quot;" data-src="assets/tbank-cover-left-home-1x.webm" data-src-retina="assets/tbank-cover-left-home-2x.webm">
+  <source type="video/mp4" data-src="assets/tbank-cover-left-home-1x.mp4" data-src-retina="assets/tbank-cover-left-home-2x.mp4">
+</video>
+</div>
+</div></div></div></a>
+<ul class="case-metrics" aria-label="Метрики кейса" style="--case-description-end:188px">
+  <li class="case-metric"><span>Кол-во созданных поездок <strong class="case-metric-arrow">↗</strong></span></li>
+  <li class="case-metric"><span>Объём внутренних платежей <strong class="case-metric-arrow">↗</strong></span></li>
+  <li class="case-metric"><span>Retention <strong class="case-metric-arrow">↗</strong></span></li>
+</ul>
+</div></div>
+<section class="layer carousel portfolio-panel" data-section="ui-concepts" hidden style="left:0px;width:1120px;height:var(--concept-card-height)" aria-label="Галерея UI-концептов">
+  <div class="carousel-track" id="concept-track" role="group" aria-label="Скринкасты UI-концептов" aria-keyshortcuts="Space" tabindex="0">
+    <div class="carousel-strip">
+      <video class="shot" src="assets/concepts/health.mp4" poster="assets/concepts/health.webp" aria-label="Трекер здоровья" muted loop playsinline preload="none"></video>
+      <video class="shot" src="assets/concepts/smart-home.mp4" poster="assets/concepts/smart-home.webp" aria-label="Умный дом" muted loop playsinline preload="none"></video>
+      <video class="shot" src="assets/concepts/calories.mp4" poster="assets/concepts/calories.webp" aria-label="Calories App" muted loop playsinline preload="none"></video>
+      <video class="shot shot-contain" src="assets/concepts/event.mp4" poster="assets/concepts/event.webp" aria-label="Event App" muted loop playsinline preload="none"></video>
+      <video class="shot shot-contain" src="assets/concepts/dashboard.mp4" poster="assets/concepts/dashboard.webp" aria-label="Дашборд в MacBook Pro" muted loop playsinline preload="none"></video>
+      <video class="shot" src="assets/concepts/wardrobe.mp4" poster="assets/concepts/wardrobe.webp" aria-label="Гардероб" muted loop playsinline preload="none"></video>
+    </div>
+  </div>
+  </section>
+<div class="layer portfolio-panel" data-section="about" hidden style="left:0px;width:1120px;height:1001px"><div class="layer" style="left:0px;top:0px;width:876px;height:430px"><div class="layer portrait-card" style="left:0px;top:0px;width:196px;height:208px"><img src="assets/visual-106.png" alt="Ваге Цатурян" draggable="false"></div><div class="layer text-layer about-bio" style="left:0px;top:248px;width:876px;height:182px;font-size:18px;font-weight:400;letter-spacing:0px;line-height:26px;color:rgba(35,35,35,1);text-align:left"><span style="font-size:18px;font-weight:400;letter-spacing:0px;line-height:26px;color:rgba(35,35,35,1)">Мне нравится разбираться в том, как устроены цифровые продукты, почему люди взаимодействуют с ними определённым образом и как сделать этот опыт лучше.
 
-<script>
-// Отключаем автоматическое восстановление скролла браузером —
-// мы управляем этим сами (кнопка "назад" возвращает в то же место витрины).
-if ('scrollRestoration' in history) {
-  history.scrollRestoration = 'manual';
-}
-
-// ===== Витрина: запоминаем позицию скролла =====
-const isIndexPage = document.body.dataset.page === 'index';
-
-if (isIndexPage) {
-  let saveTimer = null;
-  window.addEventListener('scroll', () => {
-    clearTimeout(saveTimer);
-    saveTimer = setTimeout(() => {
-      sessionStorage.setItem('indexScrollY', String(window.scrollY));
-    }, 80);
-  });
-
-  document.addEventListener('DOMContentLoaded', () => {
-    const shouldRestore = sessionStorage.getItem('restoreScroll') === '1';
-    if (shouldRestore) {
-      const y = parseInt(sessionStorage.getItem('indexScrollY') || '0', 10);
-      // ждём отрисовки макета перед скроллом
-      requestAnimationFrame(() => {
-        window.scrollTo(0, y);
-      });
-      sessionStorage.removeItem('restoreScroll');
-    } else {
-      window.scrollTo(0, 0);
-    }
-  });
-}
-
-// ===== Плейсхолдеры для картинок + повторные попытки на медленном интернете =====
-// Если картинка не загрузилась (например, мобильный интернет оборвал запрос),
-// пробуем ещё раз с растущей паузой перед тем, как показать плейсхолдер.
-const MAX_IMG_RETRIES = 3;
-const IMG_RETRY_DELAY = 1000; // мс
-
-document.addEventListener(
-  'error',
-  (event) => {
-    const target = event.target;
-    if (!target || target.tagName !== 'IMG' || !target.closest('.img-box')) return;
-
-    const attempts = parseInt(target.dataset.retryCount || '0', 10);
-    if (attempts < MAX_IMG_RETRIES) {
-      target.dataset.retryCount = String(attempts + 1);
-      const baseSrc = target.dataset.baseSrc || target.getAttribute('src').split('?')[0];
-      target.dataset.baseSrc = baseSrc;
-      setTimeout(() => {
-        target.src = baseSrc + '?retry=' + (attempts + 1) + '&t=' + Date.now();
-      }, IMG_RETRY_DELAY * (attempts + 1));
-    } else {
-      target.closest('.img-box').classList.add('is-broken');
-    }
-  },
-  true
-);
-
-</script>
+В дизайне я ценю возможность сочетать логику и творчество: исследовать, искать нестандартные решения и превращать сложные процессы в понятные интерфейсы.
+Постоянно учусь, интересуюсь новыми технологиями и слежу за тем, как меняется цифровая среда. Для меня дизайн — это непрерывный процесс поиска, экспериментов и развития.</span></div></div><div class="layer" data-about-reveal style="left:0px;top:510px;width:1120px;height:293px"><div class="layer text-layer" style="left:0px;top:0px;width:49px;height:26px;font-size:18px;font-weight:500;letter-spacing:0px;line-height:26px;color:rgba(114,120,123,1);text-align:left;white-space:pre"><span class="about-secondary" style="font-size:18px;font-weight:500;letter-spacing:0px;line-height:26px;color:rgba(114,120,123,1)">Опыт</span></div><div class="layer" style="left:0px;top:50px;width:1120px;height:65px"><div class="layer" style="left:0px;top:0px;width:824px;height:52px"><div class="layer company-avatar" data-company-motion="rocket"><img class="graphic" src="assets/visual-107.png" alt="" width="44" height="44" draggable="false"></div><div class="layer" style="left:84px;top:0px;width:740px;height:52px"><div class="layer text-layer" style="left:0px;top:0px;width:740px;height:26px;font-size:18px;font-weight:500;letter-spacing:0px;line-height:26px;color:rgba(35,35,35,1);text-align:left;white-space:pre"><span style="font-size:18px;font-weight:500;letter-spacing:0px;line-height:26px;color:rgba(35,35,35,1)">МедРокет</span></div><div class="layer text-layer" style="left:0px;top:28px;width:740px;height:24px;font-size:16px;font-weight:400;letter-spacing:0px;line-height:24px;color:rgba(114,120,123,1);text-align:left;white-space:pre"><span class="about-secondary" style="font-size:16px;font-weight:400;letter-spacing:0px;line-height:24px;color:rgba(114,120,123,1)">Международная medtech-платформа</span></div></div></div><div class="layer" style="left:824px;top:0px;width:296px;height:52px"><div class="layer text-layer" style="left:0px;top:0px;width:296px;height:26px;font-size:18px;font-weight:500;letter-spacing:0px;line-height:26px;color:rgba(35,35,35,1);text-align:right;white-space:pre"><span style="font-size:18px;font-weight:500;letter-spacing:0px;line-height:26px;color:rgba(35,35,35,1)">Продуктовый дизайнер</span></div><div class="layer text-layer" style="left:0px;top:28px;width:296px;height:24px;font-size:16px;font-weight:400;letter-spacing:0px;line-height:24px;color:rgba(114,120,123,1);text-align:right;white-space:pre"><span class="about-secondary" style="font-size:16px;font-weight:400;letter-spacing:0px;line-height:24px;color:rgba(114,120,123,1)">2025 — 2026</span></div></div></div><div class="layer" style="left:0px;top:139px;width:1120px;height:65px"><div class="layer" style="left:0px;top:0px;width:824px;height:52px"><div class="layer company-avatar" data-company-motion="avito"><img class="graphic" src="assets/visual-108.png" alt="" width="44" height="44" draggable="false"></div><div class="layer" style="left:84px;top:0px;width:740px;height:52px"><div class="layer text-layer" style="left:0px;top:0px;width:740px;height:26px;font-size:18px;font-weight:500;letter-spacing:0px;line-height:26px;color:rgba(35,35,35,1);text-align:left;white-space:pre"><span style="font-size:18px;font-weight:500;letter-spacing:0px;line-height:26px;color:rgba(35,35,35,1)">Авито</span></div><div class="layer text-layer" style="left:0px;top:28px;width:740px;height:24px;font-size:16px;font-weight:400;letter-spacing:0px;line-height:24px;color:rgba(114,120,123,1);text-align:left;white-space:pre"><span class="about-secondary" style="font-size:16px;font-weight:400;letter-spacing:0px;line-height:24px;color:rgba(114,120,123,1)">Крупнейшая в мире онлайн-платформа для размещения объявлений</span></div></div></div><div class="layer" style="left:824px;top:0px;width:296px;height:52px"><div class="layer text-layer" style="left:0px;top:0px;width:296px;height:26px;font-size:18px;font-weight:500;letter-spacing:0px;line-height:26px;color:rgba(35,35,35,1);text-align:right;white-space:pre"><span style="font-size:18px;font-weight:500;letter-spacing:0px;line-height:26px;color:rgba(35,35,35,1)">Продуктовый дизайнер</span></div><div class="layer text-layer" style="left:0px;top:28px;width:296px;height:24px;font-size:16px;font-weight:400;letter-spacing:0px;line-height:24px;color:rgba(114,120,123,1);text-align:right;white-space:pre"><span class="about-secondary" style="font-size:16px;font-weight:400;letter-spacing:0px;line-height:24px;color:rgba(114,120,123,1)">2025</span></div></div></div><div class="layer" style="left:0px;top:228px;width:1120px;height:65px"><div class="layer" style="left:0px;top:0px;width:824px;height:52px"><div class="layer company-avatar" data-company-motion="counter"><img class="graphic" src="assets/visual-109.png" alt="" width="44" height="44" loading="lazy" draggable="false"></div><div class="layer" style="left:84px;top:0px;width:740px;height:52px"><div class="layer text-layer" style="left:0px;top:0px;width:740px;height:26px;font-size:18px;font-weight:500;letter-spacing:0px;line-height:26px;color:rgba(35,35,35,1);text-align:left;white-space:pre"><span style="font-size:18px;font-weight:500;letter-spacing:0px;line-height:26px;color:rgba(35,35,35,1)">System10x</span></div><div class="layer text-layer" style="left:0px;top:28px;width:740px;height:24px;font-size:16px;font-weight:400;letter-spacing:0px;line-height:24px;color:rgba(114,120,123,1);text-align:left;white-space:pre"><span class="about-secondary" style="font-size:16px;font-weight:400;letter-spacing:0px;line-height:24px;color:rgba(114,120,123,1)">SaaS-сервис сквозной аналитики для продавцов на WB и Ozon</span></div></div></div><div class="layer" style="left:824px;top:0px;width:296px;height:52px"><div class="layer text-layer" style="left:0px;top:0px;width:296px;height:26px;font-size:18px;font-weight:500;letter-spacing:0px;line-height:26px;color:rgba(35,35,35,1);text-align:right;white-space:pre"><span style="font-size:18px;font-weight:500;letter-spacing:0px;line-height:26px;color:rgba(35,35,35,1)">UX/UI-дизайнер</span></div><div class="layer text-layer" style="left:0px;top:28px;width:296px;height:24px;font-size:16px;font-weight:400;letter-spacing:0px;line-height:24px;color:rgba(95,100,103,1);text-align:right;white-space:pre"><span class="about-secondary" style="font-size:16px;font-weight:400;letter-spacing:0px;line-height:24px;color:rgba(95,100,103,1)">2024 — 2025</span></div></div></div></div><div class="layer" data-about-reveal style="left:0px;top:883px;width:1120px;height:118px"><div class="layer text-layer" style="left:0px;top:0px;width:1120px;height:26px;font-size:18px;font-weight:500;letter-spacing:0px;line-height:26px;color:rgba(114,120,123,1);text-align:left;white-space:pre"><span class="about-secondary" style="font-size:18px;font-weight:500;letter-spacing:0px;line-height:26px;color:rgba(114,120,123,1)">Инструменты</span></div><div class="layer tool-grid" style="left:0px;top:50px;width:1121px;height:68px" role="list" aria-label="Инструменты"><div class="layer tool-tile" role="listitem" tabindex="0" aria-label="Claude" style="left:0px;top:0px;width:68px;height:68px">
+    <div class="tool-face tool-face-claude" aria-hidden="true"><img class="tool-mark" src="assets/tools/claude.svg" alt="" style="--tool-mark-size:49px" draggable="false"></div>
+    <span class="tool-tooltip" aria-hidden="true">Claude</span>
+  </div><div class="layer tool-tile" role="listitem" tabindex="0" aria-label="Codex" style="left:81px;top:0px;width:68px;height:68px">
+    <div class="tool-face" aria-hidden="true"><img class="tool-mark" src="assets/tools/codex.svg" alt="" style="--tool-mark-size:52px" draggable="false"></div>
+    <span class="tool-tooltip" aria-hidden="true">Codex</span>
+  </div><div class="layer tool-tile" role="listitem" tabindex="0" aria-label="Gemini" style="left:162px;top:0px;width:68px;height:68px">
+    <div class="tool-face" aria-hidden="true"><img class="tool-mark" src="assets/tools/gemini.svg" alt="" style="--tool-mark-size:44px" draggable="false"></div>
+    <span class="tool-tooltip" aria-hidden="true">Gemini</span>
+  </div><div class="layer tool-tile" role="listitem" tabindex="0" aria-label="v0" style="left:243px;top:0px;width:68px;height:68px">
+    <div class="tool-face" aria-hidden="true"><img class="tool-mark" src="assets/tools/v0.svg" alt="" style="--tool-mark-size:48px" draggable="false"></div>
+    <span class="tool-tooltip" aria-hidden="true">v0</span>
+  </div><div class="layer tool-tile" role="listitem" tabindex="0" aria-label="Lovable" style="left:324px;top:0px;width:68px;height:68px">
+    <div class="tool-face" aria-hidden="true"><img class="tool-mark" src="assets/tools/lovable.svg" alt="" style="--tool-mark-size:44px" draggable="false"></div>
+    <span class="tool-tooltip" aria-hidden="true">Lovable</span>
+  </div><div class="layer tool-tile" role="listitem" tabindex="0" aria-label="ChatGPT" style="left:405px;top:0px;width:68px;height:68px">
+    <div class="tool-face" aria-hidden="true"><img class="tool-mark" src="assets/tools/chatgpt.svg" alt="" style="--tool-mark-size:48px" draggable="false"></div>
+    <span class="tool-tooltip" aria-hidden="true">ChatGPT</span>
+  </div><div class="layer tool-tile" role="listitem" tabindex="0" aria-label="Perplexity" style="left:486px;top:0px;width:68px;height:68px">
+    <div class="tool-face" aria-hidden="true"><img class="tool-mark" src="assets/tools/perplexity.svg" alt="" style="--tool-mark-size:46px" draggable="false"></div>
+    <span class="tool-tooltip" aria-hidden="true">Perplexity</span>
+  </div><div class="layer tool-tile" role="listitem" tabindex="0" aria-label="Figma" style="left:567px;top:0px;width:68px;height:68px">
+    <div class="tool-face" aria-hidden="true"><img class="tool-mark" src="assets/tools/figma.svg" alt="" style="--tool-mark-size:51px" draggable="false"></div>
+    <span class="tool-tooltip" aria-hidden="true">Figma</span>
+  </div><div class="layer tool-tile" role="listitem" tabindex="0" aria-label="Framer" style="left:648px;top:0px;width:68px;height:68px">
+    <div class="tool-face" aria-hidden="true"><img class="tool-mark" src="assets/tools/framer.svg" alt="" style="--tool-mark-size:48px" draggable="false"></div>
+    <span class="tool-tooltip" aria-hidden="true">Framer</span>
+  </div><div class="layer tool-tile" role="listitem" tabindex="0" aria-label="Tilda" style="left:729px;top:0px;width:68px;height:68px">
+    <div class="tool-face" aria-hidden="true"><img class="tool-mark" src="assets/tools/tilda.svg" alt="" style="--tool-mark-size:54px" draggable="false"></div>
+    <span class="tool-tooltip" aria-hidden="true">Tilda</span>
+  </div><div class="layer tool-tile" role="listitem" tabindex="0" aria-label="Blender" style="left:810px;top:0px;width:68px;height:68px">
+    <div class="tool-face" aria-hidden="true"><img class="tool-mark" src="assets/tools/blender.svg" alt="" style="--tool-mark-size:53px" draggable="false"></div>
+    <span class="tool-tooltip" aria-hidden="true">Blender</span>
+  </div><div class="layer tool-tile" role="listitem" tabindex="0" aria-label="Notion" style="left:891px;top:0px;width:68px;height:68px">
+    <div class="tool-face" aria-hidden="true"><img class="tool-mark" src="assets/tools/notion.svg" alt="" style="--tool-mark-size:48px" draggable="false"></div>
+    <span class="tool-tooltip" aria-hidden="true">Notion</span>
+  </div><div class="layer tool-tile" role="listitem" tabindex="0" aria-label="Jira" style="left:972px;top:0px;width:68px;height:68px">
+    <div class="tool-face" aria-hidden="true"><img class="tool-mark" src="assets/tools/jira.svg" alt="" style="--tool-mark-size:49px" draggable="false"></div>
+    <span class="tool-tooltip" aria-hidden="true">Jira</span>
+  </div><div class="layer tool-tile" role="listitem" tabindex="0" aria-label="GitHub" style="left:1053px;top:0px;width:68px;height:68px">
+    <div class="tool-face" aria-hidden="true"><img class="tool-mark" src="assets/tools/github.svg" alt="" style="--tool-mark-size:54px" draggable="false"></div>
+    <span class="tool-tooltip" aria-hidden="true">GitHub</span>
+  </div></div></div></div>
+</div></div><footer class="layer hero-arrival-content portfolio-footer" style="left:0px;width:1120px;height:57px"><a class="layer nav-link brand-link" href="index.html" aria-label="На главную" style="left:0px;top:0px;width:148px;height:57px"><img class="layer graphic" src="assets/brand-signature-detail.png" alt="" style="left:0px;top:0px;width:148px;height:57px;filter:url(#signature-clear)" loading="lazy" draggable="false"></a><div class="layer" style="left:602px;top:0px;width:518px;height:26px"><button type="button" class="layer text-layer contact-control" data-missing="Telegram" style="left:0px;top:0px;height:26px;font-size:18px;font-weight:500;letter-spacing:0px;line-height:26px;color:rgba(35,35,35,1);text-align:left;white-space:pre">Telegram<svg class="contact-icon " aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M8 6h10v10"/></svg></button><button type="button" class="layer text-layer contact-control" data-missing="Linkedin" style="left:181px;top:0px;height:26px;font-size:18px;font-weight:500;letter-spacing:0px;line-height:26px;color:rgba(35,35,35,1);text-align:left;white-space:pre">Linkedin<svg class="contact-icon " aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M8 6h10v10"/></svg></button><button type="button" class="layer text-layer contact-control" data-copy-mail="vagetsaturyan@gmail.com" aria-label="Скопировать адрес почты" style="left:355px;top:0px;height:26px;font-size:18px;font-weight:500;letter-spacing:0px;line-height:26px;color:rgba(35,35,35,1);text-align:left;white-space:pre"><span class="contact-idle">Mail</span><svg class="contact-icon " aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M15 6V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h1"/></svg><span class="contact-copy-feedback" aria-hidden="true"><svg class="contact-check" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8.5 12 2.4 2.5 4.7-5"/></svg><span>copied</span></span></button><button type="button" class="layer text-layer contact-control" data-missing="CV" style="left:492px;top:0px;height:26px;font-size:18px;font-weight:500;letter-spacing:0px;line-height:26px;color:rgba(35,35,35,1);text-align:left;white-space:pre">CV<svg class="contact-icon " aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M8 6h10v10"/></svg></button></div></footer></div>
+    </div>
+  </main>
+  <span class="contact-announcement" role="status"></span>
+  <dialog class="message-dialog" aria-labelledby="message-title"><button type="button" class="close-dialog" data-close>Закрыть</button><h2 id="message-title"></h2><p>В макете для этой ссылки пока не указан адрес.</p></dialog>
 </body>
 </html>
