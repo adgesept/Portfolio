@@ -1,0 +1,21 @@
+.avito-short-shot { isolation: isolate; }
+
+/* Hide the old annotation and move only the retained caption from the same export. */
+.avito-short-shot::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  top: 46px;
+  left: 100px;
+  width: 385px;
+  height: 216px;
+  background: #f2f2f2;
+  pointer-events: none;
+}
+
+.avito-short-shot .avito-short-shot-caption {
+  z-index: 2;
+  clip-path: inset(145px 635px 534px 100px);
+  translate: 0 -106px;
+  pointer-events: none;
+}

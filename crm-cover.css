@@ -1,0 +1,28 @@
+.crm-cover-art {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  isolation: isolate;
+}
+.crm-cover-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* Let the still image back the last composited pixels at the lower edge. */
+  mask-image: linear-gradient(#000 calc(100% - 2px), transparent 100%);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 160ms ease-out;
+}
+.crm-cover-video.is-ready { opacity: 1; }
+.crm-case-hero {
+  position: absolute;
+  overflow: hidden;
+  border-radius: 9px;
+}
+.crm-case-hero img { display: block; width: 100%; height: 100%; object-fit: cover; }
+@media (prefers-reduced-motion: reduce) {
+  .crm-cover-video { visibility: hidden; }
+}

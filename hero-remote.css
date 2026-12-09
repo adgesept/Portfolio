@@ -1,0 +1,236 @@
+.hero-remote {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  --remote-lift: max(0px, var(--portfolio-hero-lift, 0px) - 106px);
+  --remote-travel-time: 520ms;
+  --remote-fade-time: 120ms;
+}
+
+.hero-side-controls {
+  position: absolute;
+  left: 1072px;
+  top: calc(271px - var(--remote-lift));
+  z-index: 2;
+  display: grid;
+  gap: 16px;
+}
+
+.hero-side-controls button {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 70px;
+  height: 70px;
+  padding: 0;
+  border: 0;
+  border-radius: 37px;
+  background: transparent;
+  pointer-events: auto;
+}
+
+.hero-side-controls button::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 1px solid #f2f2f2;
+  border-radius: 50%;
+  pointer-events: none;
+  transition: inset 200ms cubic-bezier(.23, .61, .34, 1);
+}
+
+:root[data-theme="dark"] .hero-side-controls button::after { border-color: #151515; }
+
+.hero-side-controls img,
+.hero-remote-image {
+  display: block;
+  pointer-events: none;
+}
+
+.hero-side-controls button > * {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+}
+
+.hero-side-controls img {
+  width: var(--side-icon-size);
+  height: var(--side-icon-size);
+  transition: width 200ms cubic-bezier(.23, .61, .34, 1), height 200ms cubic-bezier(.23, .61, .34, 1);
+}
+
+.hero-remote-toggle { --side-icon-size: 52px; }
+.hero-tv-sound {
+  --side-icon-size: 30px;
+  isolation: isolate;
+}
+
+.hero-tv-sound img {
+  transition:
+    width 200ms cubic-bezier(.23, .61, .34, 1),
+    height 200ms cubic-bezier(.23, .61, .34, 1),
+    opacity 220ms ease;
+}
+
+.hero-tv-sound-on,
+.hero-tv-sound[aria-pressed="true"] .hero-tv-sound-muted {
+  opacity: 0;
+}
+
+.hero-tv-sound-muted {
+  mix-blend-mode: plus-lighter;
+}
+
+.hero-tv-sound[aria-pressed="true"] .hero-tv-sound-on {
+  opacity: 1;
+}
+
+@media (hover: hover) {
+  .hero-side-controls button:hover::after { inset: -5px; }
+  .hero-remote-toggle:hover { --side-icon-size: 60px; }
+  .hero-tv-sound:hover { --side-icon-size: 35px; }
+}
+
+.hero-remote-panel {
+  position: absolute;
+  top: calc(168px - var(--remote-lift));
+  left: 890px;
+  width: 130px;
+  height: 396px;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  translate: max(320px, calc(50vw - 320px)) 0;
+  --remote-travel-easing: cubic-bezier(.65, 0, .77, .52);
+  transition:
+    translate var(--remote-travel-time) var(--remote-travel-easing),
+    opacity var(--remote-fade-time) ease calc(var(--remote-travel-time) - var(--remote-fade-time)),
+    visibility 0s linear var(--remote-travel-time);
+}
+
+.hero-remote-panel[data-open] {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  translate: 0 0;
+  --remote-travel-easing: cubic-bezier(.23, .48, .35, 1);
+  transition-delay: 0s;
+}
+
+.hero-remote-body {
+  position: absolute;
+  inset: 0;
+  rotate: 1turn;
+  transition: rotate var(--remote-travel-time) var(--remote-travel-easing);
+}
+
+.hero-remote-panel[data-open] .hero-remote-body {
+  rotate: 0turn;
+}
+
+.hero-remote-image {
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(2px 9px 10px rgb(23 26 30 / .15)) drop-shadow(0 2px 2px rgb(23 26 30 / .10));
+}
+
+.hero-remote-key {
+  position: absolute;
+  left: var(--key-x);
+  top: var(--key-y);
+  width: 27px;
+  height: var(--key-height, 27px);
+  translate: -50% -50%;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+}
+
+/* Cover the printed labels with adjacent casing texture from the same photo. */
+.hero-remote-body::after {
+  content: "";
+  position: absolute;
+  left: 55px;
+  top: 48px;
+  width: 60px;
+  height: 14px;
+  background: url("assets/hero-tv-remote.png") -55px -139px / 130px 1188px no-repeat;
+  mask-image:
+    linear-gradient(to right, transparent, #000 8%, #000 92%, transparent),
+    linear-gradient(to bottom, transparent, #000 17%, #000 83%, transparent);
+  mask-composite: intersect;
+  pointer-events: none;
+}
+
+.hero-remote-key--sound {
+  z-index: 1;
+  width: 18px;
+}
+
+.hero-remote-key--sound::before {
+  content: "";
+  position: absolute;
+  bottom: calc(100% - 2px);
+  left: 50%;
+  width: 14px;
+  height: 13px;
+  translate: -50% 0;
+  /* Reuse the original speaker mark at 125% of its printed size. */
+  background: url("assets/hero-tv-remote.png") -75.5px -63.5px / 162.5px 495px no-repeat;
+  mask-image: radial-gradient(ellipse closest-side, #000 82%, transparent);
+  mix-blend-mode: lighten;
+  pointer-events: none;
+}
+
+.hero-remote-key:active:enabled {
+  background: rgb(0 0 0 / .22);
+  box-shadow: inset 0 1px 3px rgb(0 0 0 / .3);
+}
+
+.hero-remote-key:focus-visible {
+  outline: 2px solid #b2ff9d;
+  outline-offset: -1px;
+}
+
+.hero-tv-channel-number {
+  position: absolute;
+  right: 7%;
+  top: 7%;
+  z-index: 4;
+  color: #65ff59;
+  font: 700 32px/1 "Courier New", monospace;
+  text-shadow: 0 0 5px rgb(70 255 62 / .75), 0 1px 2px rgb(0 0 0 / .72);
+  pointer-events: none;
+}
+
+@media (max-width: 700px) {
+  .canvas-with-sticky-tabs:has(.hero-remote-panel[data-open]) {
+    --portfolio-hero-extra: max(0px, calc(
+      168px + 324.72px / var(--portfolio-canvas-zoom, 1) + 32px
+      - var(--portfolio-intro-top) + min(var(--portfolio-hero-lift), 106px)
+    ));
+  }
+
+  .hero-side-controls button::before {
+    content: "";
+    position: absolute;
+    inset: -8px -18px;
+  }
+
+  .hero-remote-panel {
+    left: auto;
+    right: 56px;
+    scale: calc(.82 / var(--portfolio-canvas-zoom, 1));
+    transform-origin: right top;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-remote-panel,
+  .hero-remote-body,
+  .hero-side-controls button::after,
+  .hero-side-controls img,
+  .hero-tv-sound img { transition: none; }
+}

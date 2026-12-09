@@ -1,0 +1,206 @@
+:root {
+  color-scheme: light;
+  --theme-background: #fff;
+  --theme-text: #232323;
+  --theme-surface: #fff;
+  --theme-selected: #f2f2f2;
+  --theme-stroke: #e4e4e4;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  color: #eee;
+  background: #0a0a0a;
+  --theme-background: #0a0a0a;
+  --theme-text: #eee;
+  --theme-secondary: #8f9598;
+  --theme-surface: #191919;
+  --theme-selected: #252525;
+  --theme-stroke: #393939;
+}
+
+:root[data-theme="dark"] :is(body, .canvas) {
+  background: var(--theme-background) !important;
+}
+
+:root[data-theme="dark"] .sticky-tabs-rail.is-stuck .sticky-tabs-bar::before {
+  background: rgb(0 0 0 / .60);
+  border-color: #272727;
+}
+
+:root[data-theme="dark"] .crm-nda {
+  background: rgb(0 106 228 / .16) !important;
+  border: 0;
+  outline: 0;
+}
+
+:root[data-theme="dark"] .crm-nda :is(.text-layer, span) { color: #9ccaff !important; }
+:root[data-theme="dark"] .crm-nda .nda-icon [fill]:not([fill="none"]) { fill: #71b2fd; }
+:root[data-theme="dark"] .crm-nda .nda-icon [stroke]:not([stroke="none"]) { stroke: #71b2fd; }
+
+:root[data-theme="dark"] .case-index-links a:not([aria-current="location"]) {
+  color: var(--theme-secondary) !important;
+}
+
+/* The case exports include inline text colors, including on individual runs. */
+:root[data-theme="dark"] :is(.text-layer, .layer-list, span[style*="color:"], .contact-control,
+  .contact-icon, .case-metric strong, .section-tab, .version-tab,
+  .case-index-links a, .sorting-demo-control, .crm-comparison__labels, .crm-comparison__handle,
+  .carousel-controls button, .close-dialog, .tool-tooltip, dialog) {
+  color: var(--theme-text) !important;
+}
+
+:root[data-theme="dark"] :is(.case-back-link, .case-top-button, .sorting-demo-control,
+  .crm-comparison__handle, .tool-tooltip, .carousel-controls button, .close-dialog, dialog) {
+  background: var(--theme-surface) !important;
+  border-color: var(--theme-stroke);
+}
+
+:root[data-theme="dark"] :is(.sorting-demo-frame, .crm-comparison__stage, .carousel .shot:not(.shot-contain)) {
+  background: var(--theme-selected);
+}
+
+:is(.section-indicator, .case-version-indicator,
+  .case-version-tabs:not(.is-enhanced) .version-tab[aria-current="page"]) {
+  background: rgb(255 255 255 / .46);
+  backdrop-filter: blur(12px);
+  box-shadow: inset 0 0 3.9px rgb(109 109 109 / .25), inset 0 0 0 1px rgb(35 35 35 / .10);
+}
+
+:root[data-theme="dark"] :is(.section-indicator, .case-version-indicator,
+  .case-version-tabs:not(.is-enhanced) .version-tab[aria-current="page"]) {
+  background: rgb(255 255 255 / .03);
+  box-shadow: inset 0 0 3.9px rgb(109 109 109 / .25),
+    inset 1px 1px 1px rgb(255 255 255 / .28), inset -1px -1px 1px rgb(255 255 255 / .08);
+}
+
+:root[data-theme="dark"] :is(.section-tab, .version-tab):hover:not([aria-current="page"]),
+:root[data-theme="dark"] :is(.case-top-button, .case-back-link, .carousel-controls button, .close-dialog):hover {
+  background: var(--theme-selected) !important;
+}
+
+:root[data-theme="dark"] #portfolio-tabs {
+  --tabs-stroke: inset 0 1px #1c1c1c !important;
+}
+
+:root[data-theme="dark"] :is(.case-back-link, .case-home-link) img,
+:root[data-theme="dark"] .hero-signature > svg {
+  filter: brightness(0) invert(1);
+}
+
+:root[data-theme="dark"] .brand-link img[src$="brand-signature-detail.png"] {
+  filter: url("#signature-clear") brightness(0) invert(1) !important;
+}
+
+/* Grade the photograph and the marks cut from it together. */
+:root[data-theme="dark"] .hero-remote-body {
+  filter: brightness(.90) contrast(1.22);
+}
+
+:root[data-theme="dark"] :is(.section-tab, .version-tab):not([aria-current="page"]),
+:root[data-theme="dark"] :is(span.about-secondary, .case-metrics) {
+  color: var(--theme-secondary) !important;
+}
+
+:root[data-theme="dark"] .section-tab .text-layer,
+:root[data-theme="dark"] .case-metric strong.case-metric-arrow {
+  color: inherit !important;
+}
+
+:root[data-theme="dark"] .case-metric::before { background-color: #222324; }
+
+@media (hover: hover) and (pointer: fine) {
+  :root[data-theme="dark"] .case-metric:hover::before { background-color: #71ff69; }
+}
+
+.hero-contacts { padding-inline-end: 3px; }
+
+@media (max-width: 1023px) {
+  :root[data-theme="dark"] :is(.case-index-toggle, .case-index-links) {
+    background: var(--theme-surface);
+    border-color: var(--theme-stroke);
+  }
+}
+
+.theme-toggle:not([hidden]) {
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex: none;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--theme-text);
+}
+
+.hero-contacts .theme-toggle {
+  width: 20px;
+  height: 26px;
+}
+
+.hero-contacts .theme-toggle::after {
+  content: "";
+  position: absolute;
+  inset: -8px;
+}
+
+.theme-toggle svg {
+  grid-area: 1 / 1;
+  display: block;
+  width: 23px;
+  height: 23px;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.theme-toggle .theme-icon {
+  transform-origin: 50% 50%;
+  transition: transform 360ms cubic-bezier(.2, .76, .28, 1), opacity 200ms ease;
+}
+
+.theme-toggle:active svg { transform: scale(.87); }
+
+.theme-toggle .theme-icon-sun {
+  opacity: 0;
+  transform: rotate(-54deg) scale(.55);
+}
+
+:root[data-theme="dark"] .theme-toggle .theme-icon-sun {
+  opacity: 1;
+  transform: rotate(0) scale(1);
+}
+
+:root[data-theme="dark"] .theme-toggle .theme-icon-moon {
+  opacity: 0;
+  transform: rotate(54deg) scale(.55);
+}
+
+@media (max-width: 700px) {
+  .hero-contacts .theme-toggle {
+    scale: clamp(1, calc(.65 / var(--portfolio-canvas-zoom, 1)), 2.1);
+  }
+
+  .hero-contacts .theme-toggle::after { inset: -22px -10px -30px -22px; }
+}
+
+:root.theme-changing::view-transition-image-pair(root) { isolation: isolate; }
+
+:root.theme-changing::view-transition-old(root),
+:root.theme-changing::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+:root.theme-changing::view-transition-new(root) {
+  animation: theme-reveal 470ms cubic-bezier(.28, .72, .24, 1) both;
+}
+
+@keyframes theme-reveal {
+  from { clip-path: circle(0 at var(--theme-origin-x) var(--theme-origin-y)); }
+  to { clip-path: circle(var(--theme-radius) at var(--theme-origin-x) var(--theme-origin-y)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .theme-toggle .theme-icon { transition: none; }
+}

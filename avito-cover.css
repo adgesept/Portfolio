@@ -1,0 +1,129 @@
+.avito-cover-art {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: #f2f2f2;
+  pointer-events: none;
+}
+
+.avito-case-hero {
+  position: absolute;
+  top: 230px;
+  left: 0;
+  width: 1120px;
+  height: 796px;
+  border-radius: 9px;
+}
+
+.avito-cover-art .avito-cover-still,
+.avito-cover-scene,
+.avito-cover-scene .avito-cover-phone,
+.avito-cover-scene .avito-cover-bezel {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.avito-cover-scene { visibility: hidden; }
+.avito-cover-art.is-ready .avito-cover-scene { visibility: visible; }
+.avito-cover-art.is-ready .avito-cover-still { visibility: hidden; }
+
+.avito-cover-body {
+  position: absolute;
+  left: 34.3407%;
+  top: 17.2371%;
+  width: 31.2775%;
+  height: 81.7313%;
+  clip-path: inset(6.96% 0 0);
+  overflow: hidden;
+  background-color: #fff;
+}
+
+.avito-cover-scene .avito-cover-scroll {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.avito-cover-scene .avito-cover-orbit {
+  position: absolute;
+  left: -11.1554%;
+  top: -35.8566%;
+  width: 116.8659%;
+  height: 164.3426%;
+  transform-origin: 52.3295% 52.2412%;
+  animation: avito-orbit 96s linear infinite paused;
+}
+
+.avito-cover-scene .avito-cover-gesture {
+  position: absolute;
+  top: 65%;
+  left: 60%;
+  display: block;
+  width: 17%;
+  height: auto;
+  transform: translate(-50%, -50%);
+  opacity: 0;
+  animation: avito-gesture 7.18s linear infinite paused;
+}
+
+.avito-cover-scroll { animation: avito-scroll 7.18s cubic-bezier(.27, .66, .28, 1) infinite paused; }
+.avito-cover-art.is-playing :is(.avito-cover-orbit, .avito-cover-scroll, .avito-cover-gesture) {
+  animation-play-state: running;
+}
+
+@keyframes avito-orbit {
+  to { transform: rotate(1turn); }
+}
+
+@keyframes avito-scroll {
+  0.0000% { transform: translateY(0%); }
+  9.4708% { transform: translateY(-18.7%); }
+  12.5348% { transform: translateY(-18.7%); }
+  22.0056% { transform: translateY(-37.4%); }
+  25.0696% { transform: translateY(-37.4%); }
+  34.5404% { transform: translateY(-56.168%); }
+  37.6045% { transform: translateY(-56.168%); }
+  47.0752% { transform: translateY(-37.4%); }
+  50.1393% { transform: translateY(-37.4%); }
+  59.6100% { transform: translateY(-18.7%); }
+  62.6741% { transform: translateY(-18.7%); }
+  72.1448% { transform: translateY(0%); }
+  100.0000% { transform: translateY(0%); }
+}
+
+@keyframes avito-gesture {
+  0.0000% { top: 66%; opacity: 0; }
+  1.1142% { top: 63%; opacity: 0.7; }
+  6.9638% { top: 38%; opacity: 0.7; }
+  8.9136% { top: 35%; opacity: 0; }
+  12.5348% { top: 66%; opacity: 0; }
+  13.6490% { top: 63%; opacity: 0.7; }
+  19.4986% { top: 38%; opacity: 0.7; }
+  21.4485% { top: 35%; opacity: 0; }
+  25.0696% { top: 66%; opacity: 0; }
+  26.1838% { top: 63%; opacity: 0.7; }
+  32.0334% { top: 38%; opacity: 0.7; }
+  33.9833% { top: 35%; opacity: 0; }
+  37.6045% { top: 35%; opacity: 0; }
+  38.7187% { top: 38%; opacity: 0.7; }
+  44.5682% { top: 63%; opacity: 0.7; }
+  46.5181% { top: 66%; opacity: 0; }
+  50.1393% { top: 35%; opacity: 0; }
+  51.2535% { top: 38%; opacity: 0.7; }
+  57.1031% { top: 63%; opacity: 0.7; }
+  59.0529% { top: 66%; opacity: 0; }
+  62.6741% { top: 35%; opacity: 0; }
+  63.7883% { top: 38%; opacity: 0.7; }
+  69.6379% { top: 63%; opacity: 0.7; }
+  71.5877% { top: 66%; opacity: 0; }
+  100% { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .avito-cover-art.is-ready .avito-cover-scene { visibility: hidden; }
+  .avito-cover-art.is-ready .avito-cover-still { visibility: visible; }
+}
