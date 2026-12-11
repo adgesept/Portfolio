@@ -8,8 +8,6 @@ function readSections() {
   }));
 }
 readSections();
-const reduceSectionMotion = matchMedia("(prefers-reduced-motion: reduce)");
-let sectionScroll = 0;
 
 function sectionOffset() {
   return parseFloat(getComputedStyle(caseIndex).getPropertyValue("--section-offset"));
@@ -23,7 +21,7 @@ function selectSection(active) {
 }
 
 function trackSection() {
-  if (sectionScroll) return;
+  if (pageScroll.active) return;
   const offset = sectionOffset() + 4;
   const current = sections.findLast(({ heading }) => heading.getBoundingClientRect().top <= offset);
   selectSection((current ?? sections[0]).link);
@@ -35,56 +33,29 @@ function resumeSectionMedia() {
   window.dispatchEvent(new Event("case-index-settled"));
 }
 
-function stopSectionScroll() {
-  cancelAnimationFrame(sectionScroll);
-  sectionScroll = 0;
-}
-
 function cancelSectionJump() {
-  stopSectionScroll();
+  pageScroll.cancel();
   resumeSectionMedia();
 }
 
 function scrollToCaseHeading(heading, link) {
-  stopSectionScroll();
   caseIndexToggle.setAttribute("aria-expanded", "false");
   if (link) selectSection(link);
-  const start = window.scrollY;
-  const destination = link ? Math.max(0, start + heading.getBoundingClientRect().top - sectionOffset()) : 0;
-  const distance = Math.abs(destination - start);
+  const destination = link ? Math.max(0, window.scrollY + heading.getBoundingClientRect().top - sectionOffset()) : 0;
 
-  function finish() {
-    window.scrollTo(0, destination);
-    heading.focus({ preventScroll: true });
-    const url = new URL(location.href);
-    url.hash = link?.hash ?? "";
-    history.replaceState(history.state, "", url);
-    trackSection();
-    resumeSectionMedia();
-  }
-
-  if (reduceSectionMotion.matches || distance < 2) {
-    finish();
-    return;
-  }
-
-  document.documentElement.setAttribute("data-case-index-moving", "");
-  const duration = Math.min(1200, 500 + .024 * distance);
-  const started = performance.now();
-  function advance(now) {
-    const elapsed = Math.min(1, (now - started) / duration);
-    if (elapsed === 1) {
-      sectionScroll = 0;
-      finish();
-      return;
-    }
-    // Peak speed comes one third into the scroll, leaving more time to brake.
-    const remaining = (1 - elapsed) ** 5 * (1 + 5 * elapsed + 15 * elapsed ** 2);
-    const movement = 1 - remaining;
-    window.scrollTo(0, start + (destination - start) * movement);
-    sectionScroll = requestAnimationFrame(advance);
-  }
-  sectionScroll = requestAnimationFrame(advance);
+  pageScroll.move(destination, {
+    onStart() {
+      document.documentElement.setAttribute("data-case-index-moving", "");
+    },
+    onFinish() {
+      heading.focus({ preventScroll: true });
+      const url = new URL(location.href);
+      url.hash = link?.hash ?? "";
+      history.replaceState(history.state, "", url);
+      trackSection();
+      resumeSectionMedia();
+    },
+  });
 }
 
 outline.addEventListener("click", event => {
@@ -96,7 +67,9 @@ outline.addEventListener("click", event => {
 });
 
 document.addEventListener("click", event => {
-  if (!event.target.closest(".case-top-button")) return;
+  const control = event.target.closest(".case-top-button, [data-scroll-top]");
+  if (!control || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  event.preventDefault();
   const heading = document.querySelector(".canvas h1");
   heading.setAttribute("tabindex", "-1");
   scrollToCaseHeading(heading);

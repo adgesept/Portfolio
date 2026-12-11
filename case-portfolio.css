@@ -55,6 +55,11 @@ h1, h2, h3, p { margin: 0; }
 }
 .nav-link:hover:not([aria-current="page"], .brand-link, .case-card, .case-back-link, .case-home-link) { background-color: rgba(35, 35, 35, .045) !important; }
 .brand-link, .case-card { cursor: pointer; }
+.case-footer { display: flex; align-items: center; gap: 24px; }
+.case-footer .case-home-link { position: relative; flex: none; }
+.case-footer-signature { display: block; flex: none; }
+.case-footer-signature img { display: block; width: 130px; height: auto; }
+:root[data-theme="dark"] .case-footer-signature img { filter: brightness(0) invert(1); }
 .case-cover { overflow: hidden; }
 .case-cover img {
   display: block;

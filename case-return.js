@@ -179,6 +179,26 @@
     return;
   }
 
+  const footerLogo = document.querySelector("footer [data-scroll-top]");
+  if (footerLogo) {
+    footerLogo.addEventListener("click", event => {
+      if (!isPlainClick(event)) return;
+      event.preventDefault();
+      pageScroll.move(0, {
+        onFinish() {
+          document.querySelector(".hero-signature").focus({ preventScroll: true });
+          if (location.hash) {
+            const url = new URL(location.href);
+            url.hash = "";
+            history.replaceState(history.state, "", url);
+          }
+        },
+      });
+    });
+    window.addEventListener("wheel", pageScroll.cancel, { passive: true });
+    window.addEventListener("touchstart", pageScroll.cancel, { passive: true });
+  }
+
   if (location.hash.startsWith(homeMarker)) {
     const position = location.hash.slice(homeMarker.length);
     if (validPosition(position)) {

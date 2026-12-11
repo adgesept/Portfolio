@@ -6,7 +6,7 @@ body.mobile-case > .canvas-shell {
 .mobile-case .canvas {
   width:100% !important; height:auto !important; zoom:1 !important; overflow:visible; isolation:auto;
 }
-.mobile-case :is(.mobile-case-content,.mobile-case-lead,.mobile-case-flow,.mobile-case-text,.case-version-body,.mobile-case-stage,.mobile-case-media,.mobile-case-related,.mobile-case-home,.case-version-tabs,.mobile-nda,.mobile-nda-copy,.mobile-nda-icon) {
+.mobile-case :is(.mobile-case-content,.mobile-case-lead,.mobile-case-flow,.mobile-case-text,.case-version-body,.mobile-case-stage,.mobile-case-media,.mobile-case-related,.case-version-tabs,.mobile-nda,.mobile-nda-copy,.mobile-nda-icon) {
   position:relative!important; inset:auto!important; height:auto!important; width:auto!important;
   min-width:0; max-width:100%;
 }
@@ -15,7 +15,7 @@ body.mobile-case > .canvas-shell {
   margin-block-start:var(--mobile-case-gap,22px);
 }
 .mobile-case .mobile-case-content > .case-version-body { margin-block-start:42px; }
-.mobile-case .mobile-case-home { display:inline-flex; margin-top:44px; }
+.mobile-case .case-footer { position:relative; inset:auto!important; margin-top:44px; gap:16px; }
 .mobile-case .mobile-case-text,.mobile-case .mobile-case-text > span,.mobile-case .mobile-case-text :is(p,ul,ol,li,span) {
   font-size:inherit!important; line-height:inherit!important; letter-spacing:normal!important;
   white-space:pre-line!important; overflow-wrap:anywhere; text-align:inherit!important;
