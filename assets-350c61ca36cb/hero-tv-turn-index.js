@@ -4,7 +4,7 @@ window.heroTvTurn = {
   "columns": 5,
   "sheets": [
     {
-      "src": "assets/hero-tv-turn-small.webp",
+      "src": "assets-350c61ca36cb/hero-tv-turn-small.webp",
       "start": 0,
       "count": 36,
       "width": 193,
@@ -15,7 +15,7 @@ window.heroTvTurn = {
       "stageHeight": 194
     },
     {
-      "src": "assets/hero-tv-turn-medium.webp",
+      "src": "assets-350c61ca36cb/hero-tv-turn-medium.webp",
       "start": 36,
       "count": 36,
       "width": 275,
@@ -26,7 +26,7 @@ window.heroTvTurn = {
       "stageHeight": 330
     },
     {
-      "src": "assets/hero-tv-turn-large.webp",
+      "src": "assets-350c61ca36cb/hero-tv-turn-large.webp",
       "start": 72,
       "count": 29,
       "width": 511,
@@ -37,7 +37,7 @@ window.heroTvTurn = {
       "stageHeight": 632
     },
     {
-      "src": "assets/hero-tv-turn-finish.webp",
+      "src": "assets-350c61ca36cb/hero-tv-turn-finish.webp",
       "start": 101,
       "count": 13,
       "width": 461,

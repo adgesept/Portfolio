@@ -27,7 +27,7 @@
 .doctor-cover-phone { visibility: hidden; }
 .doctor-cover-art.is-active .doctor-cover-phone { visibility: visible; }
 .doctor-cover-motion .doctor-cover-art {
-  background: #edf0f2 url("assets/doctor-cover-bg.webp") center / 100% 100% no-repeat;
+  background: #edf0f2 url("assets-350c61ca36cb/doctor-cover-bg.webp") center / 100% 100% no-repeat;
 }
 
 .doctor-cover-motion .doctor-cover-art:not(.has-layer-error) .doctor-cover-fallback { visibility: hidden; }

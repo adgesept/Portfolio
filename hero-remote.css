@@ -132,6 +132,7 @@
 .hero-remote-image {
   width: 100%;
   height: 100%;
+  background: url("assets-350c61ca36cb/hero-tv-remote.png") center / 100% 100% no-repeat;
   filter: drop-shadow(2px 9px 10px rgb(23 26 30 / .15)) drop-shadow(0 2px 2px rgb(23 26 30 / .10));
 }
 
@@ -156,7 +157,7 @@
   top: 48px;
   width: 60px;
   height: 14px;
-  background: url("assets/hero-tv-remote.png") -55px -139px / 130px 1188px no-repeat;
+  background: url("assets-350c61ca36cb/hero-tv-remote.png") -55px -139px / 130px 1188px no-repeat;
   mask-image:
     linear-gradient(to right, transparent, #000 8%, #000 92%, transparent),
     linear-gradient(to bottom, transparent, #000 17%, #000 83%, transparent);
@@ -178,7 +179,7 @@
   height: 13px;
   translate: -50% 0;
   /* Reuse the original speaker mark at 125% of its printed size. */
-  background: url("assets/hero-tv-remote.png") -75.5px -63.5px / 162.5px 495px no-repeat;
+  background: url("assets-350c61ca36cb/hero-tv-remote.png") -75.5px -63.5px / 162.5px 495px no-repeat;
   mask-image: radial-gradient(ellipse closest-side, #000 82%, transparent);
   mix-blend-mode: lighten;
   pointer-events: none;

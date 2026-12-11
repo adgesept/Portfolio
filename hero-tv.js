@@ -1,7 +1,6 @@
 (() => {
   const tv = document.querySelector(".hero-tv");
   const root = document.documentElement;
-  const rotor = tv.querySelector(".hero-tv-rotor");
   const turnCanvas = tv.querySelector(".hero-tv-turn");
   const body = tv.querySelector(".hero-tv-body");
   const channels = [...tv.querySelectorAll("img.hero-tv-channel")];
@@ -40,6 +39,7 @@
   let tvVisible = true;
   let videoTimer;
   let videoFailed = false;
+  let previewVideoFailed = false;
   let previewChannels = true;
   let soundEnabled = false;
   let snowRequest = 0;
@@ -53,13 +53,12 @@
     root.classList.remove("hero-arrival", "hero-arrival-running", "hero-arrival-reveal", "hero-arrival-signed");
   }
 
-  async function prepareRenderedTurn() {
+  async function prepareRenderedTurn(onReady) {
     const turn = window.heroTvTurn;
-    if (!turn || !root.classList.contains("hero-arrival") || reducedMotion.matches) return null;
     const context = turnCanvas.getContext("2d");
-    if (!context) return null;
+    if (!turn || !context) return null;
 
-    const loaded = Promise.allSettled(turn.sheets.map(async (sheet) => {
+    const results = await Promise.allSettled(turn.sheets.map(async (sheet) => {
       const image = new Image();
       image.src = sheet.src;
       await image.decode();
@@ -70,41 +69,55 @@
       const bitmap = typeof window.createImageBitmap === "function"
         ? await window.createImageBitmap(image).catch(() => image)
         : image;
+      onReady();
       return { ...sheet, image: bitmap };
-    })).then((results) => {
-      const sheets = results.filter(({ status }) => status === "fulfilled").map(({ value }) => value);
-      const release = () => sheets.forEach(({ image }) => image.close?.());
-      if (sheets.length !== turn.sheets.length) {
-        release();
-        return null;
-      }
-      return { ...turn, context, sheets, release };
-    });
-
-    let timer;
-    const deadline = new Promise((resolve) => {
-      timer = window.setTimeout(() => resolve(null), 1200);
-    });
-    const prepared = await Promise.race([loaded, deadline]);
-    window.clearTimeout(timer);
-    if (!prepared) {
-      loaded.then((late) => late?.release());
+    }));
+    const sheets = results.filter(({ status }) => status === "fulfilled").map(({ value }) => value);
+    const release = () => sheets.forEach(({ image }) => image.close?.());
+    if (sheets.length !== turn.sheets.length) {
+      release();
       return null;
     }
-
-    // Touch each decoded atlas before the first visible frame.
-    prepared.sheets.forEach(({ image }, column) => context.drawImage(image, column, 0, 1, 1));
-    return prepared;
+    return { ...turn, context, sheets, release };
   }
 
-  function playRenderedTurn({ context, columns, frameCount, sheets, release }, spin, duration) {
+  async function prepareArrival() {
+    const progress = document.querySelector(".hero-arrival-status");
+    const value = progress?.querySelector(".hero-arrival-gauge-value");
+    const initialImages = [body, channels[0]];
+    const total = (window.heroTvTurn?.sheets.length ?? 0) + initialImages.length;
+    let completed = 0;
+    let tracking = true;
+
+    function onReady() {
+      if (!tracking || !value) return;
+      const percent = Math.round(++completed * 100 / total);
+      progress.style.setProperty("--arrival-progress", String(percent));
+      progress.setAttribute("aria-valuenow", String(percent));
+      value.textContent = String(percent);
+    }
+
+    const turn = prepareRenderedTurn(onReady);
+    const images = Promise.all(initialImages.map(async image => {
+      await image.decode();
+      onReady();
+    }));
+    let timer;
+    const deadline = new Promise(resolve => { timer = window.setTimeout(() => resolve(null), 8000); });
+    const ready = Promise.all([turn, images]).then(([rendered]) => rendered, () => null);
+    const rendered = await Promise.race([ready, deadline]);
+    window.clearTimeout(timer);
+    tracking = false;
+    if (!rendered) void turn.then(late => late?.release(), () => {});
+    return rendered;
+  }
+
+  function playRenderedTurn({ context, columns, frameCount, sheets, release }, growth, duration) {
     const { width, height } = turnCanvas;
     let displayedFrame = -1;
     let frameRequest;
-    tv.classList.add("is-playing-turn");
-
     function draw() {
-      const progress = Math.min(1, (spin.currentTime ?? 0) / duration);
+      const progress = Math.min(1, (growth.currentTime ?? 0) / duration);
       const index = Math.round(progress * (frameCount - 1));
       if (index !== displayedFrame) {
         const sheet = sheets.findLast(({ start }) => start <= index);
@@ -122,10 +135,20 @@
         displayedFrame = index;
       }
 
-      if (progress < 1) frameRequest = window.requestAnimationFrame(draw);
+      if (progress < 1) frameRequest = window.requestAnimationFrame(drawSafely);
     }
 
-    draw();
+    function drawSafely() {
+      try {
+        draw();
+        return true;
+      } catch {
+        growth.cancel();
+        return false;
+      }
+    }
+
+    if (drawSafely()) tv.classList.add("is-playing-turn");
     return () => {
       window.cancelAnimationFrame(frameRequest);
       tv.classList.remove("is-playing-turn");
@@ -134,54 +157,77 @@
     };
   }
 
+  function revealArrival() {
+    root.classList.add("hero-arrival-running", "hero-arrival-reveal");
+    window.setTimeout(clearArrival, 1194);
+  }
+
+  function waitUntilVisible() {
+    if (!document.hidden) return Promise.resolve();
+    return new Promise(resolve => {
+      const listeners = new AbortController();
+      function finish() {
+        listeners.abort();
+        resolve();
+      }
+      document.addEventListener("visibilitychange", () => {
+        if (!document.hidden) finish();
+      }, { signal: listeners.signal });
+      window.addEventListener("pagehide", finish, { once: true, signal: listeners.signal });
+    });
+  }
+
   async function animateArrival(renderedTurn) {
-    if (!root.classList.contains("hero-arrival") || reducedMotion.matches ||
-        window.scrollY > 16 || document.hidden || typeof tv.animate !== "function") {
+    await waitUntilVisible();
+    if (reducedMotion.matches || window.scrollY > 16 || document.hidden) {
       clearArrival();
       renderedTurn?.release();
       return;
     }
+    if (!renderedTurn || typeof tv.animate !== "function") {
+      renderedTurn?.release();
+      revealArrival();
+      return;
+    }
 
-    root.classList.add("hero-arrival-running");
-    const duration = renderedTurn
-      ? (renderedTurn.frameCount - 1) * 1000 / renderedTurn.frameRate
-      : 1880;
-    const growth = tv.animate(
-      [{ transform: "scale(.07)" }, { transform: "scale(1)" }],
-      { duration, easing: "cubic-bezier(.38, .06, .24, 1)" },
-    );
-    const spin = rotor.animate([
-      { transform: "rotateX(12deg) rotateY(-735deg) rotateZ(-9deg)" },
-      { transform: "rotateX(0deg) rotateY(0deg) rotateZ(0deg)" },
-    ], { duration, easing: "cubic-bezier(.17, .65, .29, 1)" });
-    const endTurn = renderedTurn ? playRenderedTurn(renderedTurn, spin, duration) : null;
+    const duration = (renderedTurn.frameCount - 1) * 1000 / renderedTurn.frameRate;
+    let growth;
+    let finishTurn;
     const listeners = new AbortController();
+    try {
+      growth = tv.animate(
+        [{ transform: "scale(.07)" }, { transform: "scale(1)" }],
+        { duration, easing: "cubic-bezier(.38, .06, .24, 1)" },
+      );
+      finishTurn = playRenderedTurn(renderedTurn, growth, duration);
+      root.classList.add("hero-arrival-running");
 
-    function skip() {
-      clearArrival();
-      growth.cancel();
-      spin.cancel();
+      function skip() {
+        clearArrival();
+        growth.cancel();
+      }
+      window.addEventListener("scroll", () => {
+        if (window.scrollY > 16) skip();
+      }, { passive: true, signal: listeners.signal });
+      window.addEventListener("pagehide", skip, { signal: listeners.signal });
+      document.addEventListener("visibilitychange", () => {
+        if (growth.playState === "idle") return;
+        if (document.hidden) growth.pause();
+        else growth.play();
+      }, { signal: listeners.signal });
+      reducedMotion.addEventListener("change", () => {
+        if (reducedMotion.matches) skip();
+      }, { signal: listeners.signal });
+
+      await growth.finished.catch(() => {});
+    } finally {
+      listeners.abort();
+      growth?.cancel();
+      if (finishTurn) finishTurn();
+      else renderedTurn.release();
     }
 
-    window.addEventListener("scroll", () => {
-      if (window.scrollY > 16) skip();
-    }, { passive: true, signal: listeners.signal });
-    window.addEventListener("pagehide", skip, { signal: listeners.signal });
-    document.addEventListener("visibilitychange", () => {
-      if (document.hidden) skip();
-    }, { signal: listeners.signal });
-    reducedMotion.addEventListener("change", () => {
-      if (reducedMotion.matches) skip();
-    }, { signal: listeners.signal });
-
-    await Promise.allSettled([growth.finished, spin.finished]);
-    listeners.abort();
-    endTurn?.();
-
-    if (root.classList.contains("hero-arrival")) {
-      root.classList.add("hero-arrival-reveal");
-      window.setTimeout(clearArrival, 1194);
-    }
+    if (root.classList.contains("hero-arrival")) revealArrival();
   }
 
   function generateStatic() {
@@ -278,7 +324,14 @@
 
   function failVideo() {
     if (!video.hasAttribute("src") || tv.dataset.state !== "playing") return;
+    const channel = channels[activeChannel - 1]?.dataset;
+    const wasPreview = previewChannels && channel?.tvPreviewSrc === video.getAttribute("src");
     releaseVideo();
+    if (wasPreview && pendingChannel === null) {
+      previewVideoFailed = true;
+      syncVideoPlayback();
+      return;
+    }
     videoFailed = true;
     if (!previewChannels && pendingChannel === null) {
       window.clearTimeout(timer);
@@ -299,7 +352,8 @@
       return;
     }
 
-    const source = channels[activeChannel - 1]?.dataset.tvVideoSrc;
+    const channel = channels[activeChannel - 1]?.dataset;
+    const source = previewChannels && !previewVideoFailed ? channel?.tvPreviewSrc ?? channel?.tvVideoSrc : channel?.tvVideoSrc;
     if (!source || videoFailed || !video.paused || video.ended || pendingChannel !== null) return;
     if (!video.hasAttribute("src")) video.src = source;
     watchBuffering();
@@ -319,6 +373,7 @@
   function selectChannel(number) {
     releaseVideo();
     videoFailed = false;
+    previewVideoFailed = false;
     const previous = channels[activeChannel - 1];
     const next = channels[number - 1];
     if (previous) previous.hidden = true;
@@ -508,12 +563,23 @@
   window.addEventListener("pageshow", syncVideoPlayback);
   reducedMotion.addEventListener("change", updateSignalSnow);
 
-  const renderedTurn = prepareRenderedTurn();
-  Promise.allSettled([body, ...channels].map((image) => image.decode())).then(async () => {
-    await animateArrival(await renderedTurn);
-    generateStatic();
-    power.hidden = false;
-    remotePower.disabled = false;
-    turnOn();
-  });
+  root.setAttribute("data-hero-start-managed", "");
+  async function start() {
+    try {
+      if (root.classList.contains("hero-arrival")) {
+        await animateArrival(await prepareArrival());
+      }
+    } catch {
+      clearArrival();
+    }
+    try {
+      generateStatic();
+    } finally {
+      power.hidden = false;
+      remotePower.disabled = false;
+      turnOn();
+    }
+  }
+
+  void start();
 })();

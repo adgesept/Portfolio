@@ -400,7 +400,7 @@
       tile.removeAttribute("data-company-playing");
     }
 
-    tile.addEventListener("pointerenter", event => {
+    function play(event) {
       if (event.pointerType !== "mouse" || playing || reducedMotion.matches ||
           !image.complete || !image.naturalWidth) return;
 
@@ -429,7 +429,12 @@
         frame = requestAnimationFrame(tick);
       }
       frame = requestAnimationFrame(tick);
-    });
+    }
+
+    const companyText = tile.parentElement.querySelectorAll("[data-company-motion-labels] .text-layer > span");
+    for (const trigger of [tile, ...companyText]) {
+      trigger.addEventListener("pointerenter", play);
+    }
 
     reducedMotion.addEventListener("change", stop);
     document.addEventListener("visibilitychange", () => {

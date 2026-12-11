@@ -24,7 +24,7 @@
 }
 
 :root[data-theme="dark"] .sticky-tabs-rail.is-stuck .sticky-tabs-bar::before {
-  background: rgb(0 0 0 / .60);
+  background: rgb(10 10 10 / .60);
   border-color: #272727;
 }
 
@@ -56,7 +56,7 @@
   border-color: var(--theme-stroke);
 }
 
-:root[data-theme="dark"] :is(.sorting-demo-frame, .crm-comparison__stage, .carousel .shot:not(.shot-contain)) {
+:root[data-theme="dark"] :is(.sorting-demo-frame, .carousel .shot:not(.shot-contain)) {
   background: var(--theme-selected);
 }
 

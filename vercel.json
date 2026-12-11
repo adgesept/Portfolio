@@ -1,7 +1,39 @@
 {
   "redirects": [
-    { "source": "/case-crm.html", "destination": "/crm.html", "permanent": false },
-    { "source": "/case-prodoctorov.html", "destination": "/doctor.html", "permanent": false },
-    { "source": "/case-tbank.html", "destination": "/travel.html", "permanent": false }
+    {
+      "source": "/case-crm.html",
+      "destination": "/crm.html",
+      "permanent": false
+    },
+    {
+      "source": "/case-prodoctorov.html",
+      "destination": "/doctor.html",
+      "permanent": false
+    },
+    {
+      "source": "/case-tbank.html",
+      "destination": "/travel.html",
+      "permanent": false
+    }
+  ],
+  "headers": [
+    {
+      "source": "/assets-350c61ca36cb/:path*",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/fonts-791f71662c16/:path*",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    }
   ]
 }

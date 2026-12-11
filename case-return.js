@@ -5,6 +5,12 @@
   const zoom = () => Number(canvas.style.zoom) || 1;
   const validPosition = value => /^\d+(?:\.\d+)?$/.test(value) && Number.isFinite(Number(value));
   const back = document.querySelector(".case-back-link");
+  const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+
+  function isPlainClick(event) {
+    return !event.defaultPrevented && event.button === 0 &&
+      !(event.ctrlKey || event.metaKey || event.shiftKey || event.altKey);
+  }
 
   function setupCaseControls() {
     const up = document.createElement("button");
@@ -31,7 +37,6 @@
       }],
     ]);
     const versions = ["short", "detail"];
-    const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
     const indicator = document.createElement("span");
     indicator.className = "case-version-indicator";
     indicator.setAttribute("aria-hidden", "true");
@@ -40,7 +45,8 @@
 
     let active = initial;
     let selected = initial;
-    let animation;
+    let fades = [];
+    const versionLayers = [body, outline];
 
     function align() {
       const current = tabs[versions.indexOf(selected)];
@@ -88,24 +94,29 @@
     }
 
     async function switchVersion(version, animate) {
-      const opacity = getComputedStyle(body).opacity;
-      animation?.cancel();
+      const opacity = versionLayers.map(layer => getComputedStyle(layer).opacity);
+      fades.forEach(fade => fade.cancel());
+      fades = [];
       select(version);
-      if (!animate || reducedMotion.matches) {
+      if (!animate || reducedMotion.matches || typeof body.animate !== "function") {
         if (active !== version) mount(version);
         return;
       }
       const fadingOut = active !== version;
       if (fadingOut) {
-        const outgoing = body.animate([{ opacity }, { opacity: 0 }], { duration: 110, fill: "forwards" });
-        animation = outgoing;
-        try { await outgoing.finished; } catch { return; }
-        if (animation !== outgoing) return;
+        const outgoing = versionLayers.map((layer, index) => layer.animate(
+          [{ opacity: opacity[index] }, { opacity: 0 }], { duration: 110, fill: "forwards" },
+        ));
+        fades = outgoing;
+        try { await Promise.all(outgoing.map(fade => fade.finished)); } catch { return; }
+        if (fades !== outgoing) return;
         mount(version);
-        outgoing.cancel();
+        outgoing.forEach(fade => fade.cancel());
       }
-      animation = body.animate([{ opacity: fadingOut ? 0 : opacity }, { opacity: 1 }],
-        { duration: 260, easing: "cubic-bezier(.2, .75, .25, 1)" });
+      fades = versionLayers.map((layer, index) => layer.animate(
+        [{ opacity: fadingOut ? 0 : opacity[index] }, { opacity: 1 }],
+        { duration: 260, easing: "cubic-bezier(.2, .75, .25, 1)" },
+      ));
     }
 
     const locationVersion = () => {
@@ -123,7 +134,7 @@
 
     nav.addEventListener("click", event => {
       const next = event.target.closest(".version-tab");
-      if (!next || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      if (!next || !isPlainClick(event)) return;
       event.preventDefault();
       const version = versions[tabs.indexOf(next)];
       if (version === selected) return;
@@ -141,14 +152,24 @@
     });
   }
 
+  const cards = [...document.querySelectorAll(".case-preview > .case-card")];
+  const routePath = url => new URL(url).pathname.replace(/\/index\.html$/, "/").replace(/-detail\.html$/, ".html");
+  const transitionRoutes = new Set((back ? [back] : cards).map(link => routePath(link.href)));
+  window.addEventListener("pageswap", event => {
+    if (event.viewTransition && event.activation?.entry?.url &&
+        !transitionRoutes.has(routePath(event.activation.entry.url))) {
+      event.viewTransition.skipTransition();
+    }
+  });
+
   if (back) {
     setupCaseControls();
     const position = new URLSearchParams(location.search).get(positionKey);
-    if (!validPosition(position)) return;
-
     const home = new URL(back.href);
-    home.hash = homeMarker + position;
+    home.hash = homeMarker + (validPosition(position) ? position : "0");
     back.href = home.href;
+
+    if (!validPosition(position)) return;
 
     for (const link of document.querySelectorAll(".version-tab, .case-card")) {
       const next = new URL(link.href);
@@ -161,16 +182,19 @@
   if (location.hash.startsWith(homeMarker)) {
     const position = location.hash.slice(homeMarker.length);
     if (validPosition(position)) {
-      window.scrollTo({ top: Number(position) * zoom(), behavior: "instant" });
+      const restorePosition = () => window.scrollTo({ top: Number(position) * zoom(), behavior: "instant" });
+      restorePosition();
+      // Restore again before the browser captures the incoming view.
+      window.addEventListener("pagereveal", restorePosition, { once: true });
       const clean = new URL(location.href);
       clean.hash = "";
       history.replaceState(history.state, "", clean.href);
     }
   }
 
-  for (const link of document.querySelectorAll(".case-preview > .case-card")) {
+  for (const link of cards) {
     link.addEventListener("click", event => {
-      if (event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      if (!isPlainClick(event)) return;
       const next = new URL(link.href);
       next.searchParams.set(positionKey, (Math.max(0, window.scrollY) / zoom()).toFixed(2));
       event.preventDefault();

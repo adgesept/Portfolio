@@ -52,7 +52,7 @@
     }).catch(() => {});
   }
 
-  applyTheme(storedTheme() === "dark" ? "dark" : "light");
+  applyTheme(storedTheme() === "light" ? "light" : "dark");
 
   document.addEventListener("DOMContentLoaded", () => {
     toggle = document.querySelector(".theme-toggle");
@@ -65,7 +65,7 @@
   });
 
   window.addEventListener("storage", (event) => {
-    if (event.key === storageKey) applyTheme(event.newValue === "dark" ? "dark" : "light");
+    if (event.key === storageKey) applyTheme(event.newValue === "light" ? "light" : "dark");
   });
   window.addEventListener("pageshow", () => {
     const theme = storedTheme();
