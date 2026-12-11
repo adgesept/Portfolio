@@ -68,8 +68,14 @@
   z-index: 20;
   color: var(--theme-text);
   pointer-events: none;
+  visibility: hidden;
   opacity: 0;
-  animation: hero-arrival-status-in 180ms ease 4s forwards;
+  animation: hero-arrival-status-in 240ms ease-in 1s forwards;
+}
+
+.hero-arrival:not(.hero-arrival-running) .hero-arrival-status.is-fading {
+  visibility: visible;
+  animation: hero-arrival-status-out 240ms ease-out both;
 }
 
 .hero-arrival-status svg {
@@ -96,6 +102,7 @@
   transform: rotate(-90deg);
   filter: drop-shadow(0 0 1px rgb(0 0 0 / 55%));
 }
+.hero-arrival-status[aria-valuenow="100"] .hero-arrival-gauge-fill { transition-duration: 140ms; }
 :root[data-theme="dark"] .hero-arrival-gauge-track { stroke: #333; }
 :root[data-theme="dark"] .hero-arrival-gauge-fill { filter: none; }
 .hero-arrival-gauge-value {
@@ -108,5 +115,15 @@
 }
 
 @keyframes hero-arrival-status-in {
-  to { opacity: 1; }
+  from { visibility: visible; opacity: 0; }
+  to { visibility: visible; opacity: 1; }
+}
+
+@keyframes hero-arrival-status-out {
+  from { opacity: var(--arrival-status-opacity); }
+  to { opacity: 0; visibility: hidden; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root.hero-arrival .hero-arrival-status { display: none; }
 }

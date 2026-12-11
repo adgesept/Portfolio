@@ -2,9 +2,11 @@
   const tv = document.querySelector(".hero-tv");
   const root = document.documentElement;
   const turnCanvas = tv.querySelector(".hero-tv-turn");
+  const arrivalStatus = document.querySelector(".hero-arrival-status");
   const body = tv.querySelector(".hero-tv-body");
   const channels = [...tv.querySelectorAll("img.hero-tv-channel")];
-  const video = tv.querySelector(".hero-tv-video");
+  let video = tv.querySelector(".hero-tv-video");
+  let standbyVideo = video.cloneNode();
   const power = tv.querySelector(".hero-tv-power");
   const noise = tv.querySelector(".hero-tv-noise");
   const signalSnow = tv.querySelector(".hero-tv-static");
@@ -29,6 +31,7 @@
   const remoteDelay = 180;
   const snowPeriod = 1000 / 30;
   const volumeStep = 0.1;
+  const warmupDelay = 160;
 
   let remoteArrivalPending =
     !window.location.hash && performance.getEntriesByType("navigation")[0]?.type !== "back_forward";
@@ -38,6 +41,8 @@
   let numberTimer;
   let tvVisible = true;
   let videoTimer;
+  let warmupTimer;
+  let hoveredKey;
   let videoFailed = false;
   let previewVideoFailed = false;
   let previewChannels = true;
@@ -82,7 +87,7 @@
   }
 
   async function prepareArrival() {
-    const progress = document.querySelector(".hero-arrival-status");
+    const progress = arrivalStatus;
     const value = progress?.querySelector(".hero-arrival-gauge-value");
     const initialImages = [body, channels[0]];
     const total = (window.heroTvTurn?.sheets.length ?? 0) + initialImages.length;
@@ -177,8 +182,19 @@
     });
   }
 
+  async function fadeArrivalStatus() {
+    if (!arrivalStatus || typeof arrivalStatus.getAnimations !== "function") return;
+    const opacity = Number(getComputedStyle(arrivalStatus).opacity);
+    if (opacity <= 0) return;
+    arrivalStatus.style.setProperty("--arrival-status-opacity", opacity);
+    arrivalStatus.classList.add("is-fading");
+    const fade = arrivalStatus.getAnimations().find(animation => animation.animationName === "hero-arrival-status-out");
+    if (fade) await fade.finished.catch(() => {});
+  }
+
   async function animateArrival(renderedTurn) {
     await waitUntilVisible();
+    if (!reducedMotion.matches && !document.hidden && window.scrollY <= 16) await fadeArrivalStatus();
     if (reducedMotion.matches || window.scrollY > 16 || document.hidden) {
       clearArrival();
       renderedTurn?.release();
@@ -313,12 +329,76 @@
     video.pause();
   }
 
+  function unloadVideo(element) {
+    if (element.hasAttribute("src")) {
+      element.removeAttribute("src");
+      element.load();
+    }
+  }
+
   function releaseVideo() {
     pauseVideo();
     video.hidden = true;
-    if (video.hasAttribute("src")) {
-      video.removeAttribute("src");
-      video.load();
+    unloadVideo(video);
+  }
+
+  function getChannelSource(number, preview) {
+    const channel = channels[number - 1]?.dataset;
+    return preview ? channel?.tvPreviewSrc ?? channel?.tvVideoSrc : channel?.tvVideoSrc;
+  }
+
+  function nextChannelNumber() {
+    return activeChannel < channels.length ? activeChannel + 1 : 1;
+  }
+
+  function remoteChannelNumber(key) {
+    const { tvChannel, tvStep } = key.dataset;
+    return tvChannel === undefined
+      ? ((pendingChannel ?? activeChannel) + Number(tvStep) + 10) % 10
+      : Number(tvChannel);
+  }
+
+  function stopWarmup() {
+    window.clearTimeout(warmupTimer);
+    unloadVideo(standbyVideo);
+  }
+
+  function scheduleWarmup() {
+    window.clearTimeout(warmupTimer);
+    const connection = navigator.connection;
+    if (!tvVisible || document.hidden || connection?.saveData || /2g$/.test(connection?.effectiveType) ||
+        tv.dataset.state === "off" || tv.dataset.state === "stopping") {
+      stopWarmup();
+      return;
+    }
+    // Wait for the current channel before spending bandwidth on another one.
+    if (tv.dataset.state !== "playing" || pendingChannel !== null ||
+        (video.hasAttribute("src") && video.readyState < HTMLMediaElement.HAVE_CURRENT_DATA)) return;
+    warmupTimer = window.setTimeout(() => {
+      if (tv.dataset.state !== "playing" || pendingChannel !== null) return;
+      const currentSource = video.getAttribute("src");
+      const hoverSource = hoveredKey && !remotePanel.inert && getChannelSource(remoteChannelNumber(hoveredKey), false);
+      const source = hoverSource && hoverSource !== currentSource ? hoverSource : getChannelSource(nextChannelNumber(), previewChannels);
+      if (source && standbyVideo.getAttribute("src") === source) return;
+      unloadVideo(standbyVideo);
+      if (!source || currentSource === source) return;
+      standbyVideo.preload = "metadata";
+      standbyVideo.src = source;
+    }, warmupDelay);
+  }
+
+  function useVideoSource(source) {
+    if (standbyVideo.getAttribute("src") === source && !standbyVideo.error) {
+      // Play the buffered element itself so its media buffer is retained.
+      const previous = video;
+      video = standbyVideo;
+      standbyVideo = previous;
+      video.volume = previous.volume;
+      video.muted = !soundEnabled;
+      previous.replaceWith(video);
+    } else {
+      unloadVideo(standbyVideo);
+      video.src = source;
     }
   }
 
@@ -352,13 +432,13 @@
       return;
     }
 
-    const channel = channels[activeChannel - 1]?.dataset;
-    const source = previewChannels && !previewVideoFailed ? channel?.tvPreviewSrc ?? channel?.tvVideoSrc : channel?.tvVideoSrc;
+    const source = getChannelSource(activeChannel, previewChannels && !previewVideoFailed);
     if (!source || videoFailed || !video.paused || video.ended || pendingChannel !== null) return;
-    if (!video.hasAttribute("src")) video.src = source;
+    if (!video.hasAttribute("src")) useVideoSource(source);
+    const playingVideo = video;
     watchBuffering();
-    video.play().catch((error) => {
-      if (error.name === "AbortError" || video.getAttribute("src") !== source ||
+    playingVideo.play().catch((error) => {
+      if (video !== playingVideo || error.name === "AbortError" || video.getAttribute("src") !== source ||
           !tvVisible || document.hidden || tv.dataset.state !== "playing") return;
       if (error.name === "NotAllowedError" && soundEnabled) {
         setSound(false);
@@ -411,10 +491,11 @@
       timer = window.setTimeout(tuneNextChannel, delay);
     }
     if (hasVideo) syncVideoPlayback();
+    else scheduleWarmup();
   }
 
   function tuneNextChannel() {
-    const nextChannel = activeChannel < channels.length ? activeChannel + 1 : 1;
+    const nextChannel = nextChannelNumber();
     if (reducedMotion.matches) {
       selectChannel(nextChannel);
       playChannel();
@@ -442,6 +523,7 @@
     }
     previewChannels = false;
     pendingChannel = number;
+    window.clearTimeout(warmupTimer);
     timer = window.setTimeout(() => {
       pendingChannel = null;
       selectChannel(number);
@@ -469,6 +551,7 @@
     window.clearTimeout(timer);
     window.clearTimeout(numberTimer);
     pendingChannel = null;
+    stopWarmup();
     channelNumber.hidden = true;
     announcement.textContent = "";
     for (const button of [power, remotePower]) button.setAttribute("aria-pressed", "false");
@@ -501,6 +584,10 @@
     remoteToggle.setAttribute("aria-expanded", String(open));
     remotePanel.toggleAttribute("data-open", open);
     remotePanel.inert = !open;
+    if (!open) {
+      hoveredKey = undefined;
+      scheduleWarmup();
+    }
   }
 
   power.addEventListener("click", togglePower);
@@ -511,20 +598,29 @@
       syncVideoPlayback();
     });
   }
-  video.addEventListener("playing", () => {
-    window.clearTimeout(videoTimer);
-    if (tv.dataset.state === "playing") video.hidden = false;
-  });
-  video.addEventListener("waiting", () => {
-    if (video.hasAttribute("src") && !video.paused) watchBuffering();
-  });
-  video.addEventListener("ended", () => {
-    window.clearTimeout(videoTimer);
-    if (!previewChannels && video.ended && pendingChannel === null && tv.dataset.state === "playing") {
-      tuneNextChannel();
-    }
-  });
-  video.addEventListener("error", failVideo);
+  for (const element of [video, standbyVideo]) {
+    element.addEventListener("playing", () => {
+      if (element !== video) return;
+      window.clearTimeout(videoTimer);
+      if (tv.dataset.state === "playing") video.hidden = false;
+      scheduleWarmup();
+    });
+    element.addEventListener("waiting", () => {
+      if (element !== video || !video.hasAttribute("src") || video.paused) return;
+      stopWarmup();
+      watchBuffering();
+    });
+    element.addEventListener("ended", () => {
+      if (element !== video) return;
+      window.clearTimeout(videoTimer);
+      if (!previewChannels && video.ended && pendingChannel === null && tv.dataset.state === "playing") {
+        tuneNextChannel();
+      }
+    });
+    element.addEventListener("error", () => {
+      if (element === video) failVideo();
+    });
+  }
   remoteToggle.addEventListener("click", () => setRemoteOpen(remotePanel.inert));
 
   remoteToggle.closest(".hero-remote").addEventListener("keydown", (event) => {
@@ -535,12 +631,16 @@
   });
 
   for (const key of remoteKeys) {
-    key.addEventListener("click", () => {
-      const { tvChannel, tvStep } = key.dataset;
-      const number = tvChannel === undefined
-        ? ((pendingChannel ?? activeChannel) + Number(tvStep) + 10) % 10
-        : Number(tvChannel);
-      changeRemoteChannel(number);
+    key.addEventListener("click", () => changeRemoteChannel(remoteChannelNumber(key)));
+    key.addEventListener("pointerenter", event => {
+      if (event.pointerType === "touch") return;
+      hoveredKey = key;
+      scheduleWarmup();
+    });
+    key.addEventListener("pointerleave", () => {
+      if (hoveredKey !== key) return;
+      hoveredKey = undefined;
+      scheduleWarmup();
     });
   }
 
@@ -553,13 +653,18 @@
       tvVisible = entry.isIntersecting;
       updateSignalSnow();
       syncVideoPlayback();
+      scheduleWarmup();
     }).observe(tv);
   }
   document.addEventListener("visibilitychange", () => {
     updateSignalSnow();
     syncVideoPlayback();
+    scheduleWarmup();
   });
-  window.addEventListener("pagehide", pauseVideo);
+  window.addEventListener("pagehide", () => {
+    pauseVideo();
+    stopWarmup();
+  });
   window.addEventListener("pageshow", syncVideoPlayback);
   reducedMotion.addEventListener("change", updateSignalSnow);
 
