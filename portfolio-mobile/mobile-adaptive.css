@@ -19,6 +19,14 @@
 .mobile-home .contacts .contact-control:is(:hover,:focus-visible) { background:var(--theme-selected); }
 .mobile-home .site-header .contacts .contact-icon { display:block; width:15px; height:15px; flex:none; }
 .mobile-home .site-header .contacts .contact-copy-feedback { top:auto; left:auto; right:100%; margin-right:12px; }
+.mobile-home {
+  --mobile-header-padding:20px;
+  --mobile-masthead-height:58px;
+}
+.mobile-home .mobile-hero {
+  display:flow-root;
+  min-height:calc(100lvh - var(--mobile-header-padding) - var(--mobile-masthead-height));
+}
 .mobile-home .intro { margin-bottom:22px; }
 .mobile-home .sticky-tabs-rail { top:max(env(safe-area-inset-top), 6px); }
 .mobile-home .sticky-tabs-rail .sections {
@@ -49,7 +57,8 @@
 .mobile-home .mobile-tv-controls.hero-remote {
   position:relative; left:auto; right:auto; top:auto; bottom:auto; pointer-events:auto;
 }
-.mobile-home .mobile-tv-controls { z-index:4; }
+/* Keep the launcher and sound controls above the gradient traveling with the remote. */
+.mobile-home .mobile-tv-controls { z-index:11; }
 .mobile-home .remote-sheet { z-index:10; }
 .mobile-home .hero-remote-panel.mobile-remote {
   --remote-travel-time:520ms; position:fixed; z-index:10; width:min(100%, 520px, 56dvh); height:auto;
