@@ -34,6 +34,476 @@
           "value": "public, max-age=31536000, immutable"
         }
       ]
+    },
+    {
+      "source": "/",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "private, no-cache, must-revalidate"
+        },
+        {
+          "key": "Vary",
+          "value": "User-Agent, Sec-CH-UA-Mobile"
+        }
+      ]
+    },
+    {
+      "source": "/about.html",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "private, no-cache, must-revalidate"
+        },
+        {
+          "key": "Vary",
+          "value": "User-Agent, Sec-CH-UA-Mobile"
+        }
+      ]
+    },
+    {
+      "source": "/avito-detail.html",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "private, no-cache, must-revalidate"
+        },
+        {
+          "key": "Vary",
+          "value": "User-Agent, Sec-CH-UA-Mobile"
+        }
+      ]
+    },
+    {
+      "source": "/avito.html",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "private, no-cache, must-revalidate"
+        },
+        {
+          "key": "Vary",
+          "value": "User-Agent, Sec-CH-UA-Mobile"
+        }
+      ]
+    },
+    {
+      "source": "/crm-detail.html",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "private, no-cache, must-revalidate"
+        },
+        {
+          "key": "Vary",
+          "value": "User-Agent, Sec-CH-UA-Mobile"
+        }
+      ]
+    },
+    {
+      "source": "/crm.html",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "private, no-cache, must-revalidate"
+        },
+        {
+          "key": "Vary",
+          "value": "User-Agent, Sec-CH-UA-Mobile"
+        }
+      ]
+    },
+    {
+      "source": "/doctor-detail.html",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "private, no-cache, must-revalidate"
+        },
+        {
+          "key": "Vary",
+          "value": "User-Agent, Sec-CH-UA-Mobile"
+        }
+      ]
+    },
+    {
+      "source": "/doctor.html",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "private, no-cache, must-revalidate"
+        },
+        {
+          "key": "Vary",
+          "value": "User-Agent, Sec-CH-UA-Mobile"
+        }
+      ]
+    },
+    {
+      "source": "/index.html",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "private, no-cache, must-revalidate"
+        },
+        {
+          "key": "Vary",
+          "value": "User-Agent, Sec-CH-UA-Mobile"
+        }
+      ]
+    },
+    {
+      "source": "/travel-detail.html",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "private, no-cache, must-revalidate"
+        },
+        {
+          "key": "Vary",
+          "value": "User-Agent, Sec-CH-UA-Mobile"
+        }
+      ]
+    },
+    {
+      "source": "/travel.html",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "private, no-cache, must-revalidate"
+        },
+        {
+          "key": "Vary",
+          "value": "User-Agent, Sec-CH-UA-Mobile"
+        }
+      ]
+    },
+    {
+      "source": "/ui-concepts.html",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "private, no-cache, must-revalidate"
+        },
+        {
+          "key": "Vary",
+          "value": "User-Agent, Sec-CH-UA-Mobile"
+        }
+      ]
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/",
+      "destination": "/portfolio-mobile/index.html",
+      "has": [
+        {
+          "type": "header",
+          "key": "sec-ch-ua-mobile",
+          "value": "[?]1"
+        }
+      ]
+    },
+    {
+      "source": "/",
+      "destination": "/portfolio-mobile/index.html",
+      "has": [
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*(iPhone|iPod|iPad|Android|Windows Phone|Opera Mini|BlackBerry|BB10|Mobile).*"
+        }
+      ]
+    },
+    {
+      "source": "/",
+      "destination": "/portfolio-desktop/index.html"
+    },
+    {
+      "source": "/about.html",
+      "destination": "/portfolio-mobile/about.html",
+      "has": [
+        {
+          "type": "header",
+          "key": "sec-ch-ua-mobile",
+          "value": "[?]1"
+        }
+      ]
+    },
+    {
+      "source": "/about.html",
+      "destination": "/portfolio-mobile/about.html",
+      "has": [
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*(iPhone|iPod|iPad|Android|Windows Phone|Opera Mini|BlackBerry|BB10|Mobile).*"
+        }
+      ]
+    },
+    {
+      "source": "/about.html",
+      "destination": "/portfolio-desktop/about.html"
+    },
+    {
+      "source": "/avito-detail.html",
+      "destination": "/portfolio-mobile/avito-detail.html",
+      "has": [
+        {
+          "type": "header",
+          "key": "sec-ch-ua-mobile",
+          "value": "[?]1"
+        }
+      ]
+    },
+    {
+      "source": "/avito-detail.html",
+      "destination": "/portfolio-mobile/avito-detail.html",
+      "has": [
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*(iPhone|iPod|iPad|Android|Windows Phone|Opera Mini|BlackBerry|BB10|Mobile).*"
+        }
+      ]
+    },
+    {
+      "source": "/avito-detail.html",
+      "destination": "/portfolio-desktop/avito-detail.html"
+    },
+    {
+      "source": "/avito.html",
+      "destination": "/portfolio-mobile/avito.html",
+      "has": [
+        {
+          "type": "header",
+          "key": "sec-ch-ua-mobile",
+          "value": "[?]1"
+        }
+      ]
+    },
+    {
+      "source": "/avito.html",
+      "destination": "/portfolio-mobile/avito.html",
+      "has": [
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*(iPhone|iPod|iPad|Android|Windows Phone|Opera Mini|BlackBerry|BB10|Mobile).*"
+        }
+      ]
+    },
+    {
+      "source": "/avito.html",
+      "destination": "/portfolio-desktop/avito.html"
+    },
+    {
+      "source": "/crm-detail.html",
+      "destination": "/portfolio-mobile/crm-detail.html",
+      "has": [
+        {
+          "type": "header",
+          "key": "sec-ch-ua-mobile",
+          "value": "[?]1"
+        }
+      ]
+    },
+    {
+      "source": "/crm-detail.html",
+      "destination": "/portfolio-mobile/crm-detail.html",
+      "has": [
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*(iPhone|iPod|iPad|Android|Windows Phone|Opera Mini|BlackBerry|BB10|Mobile).*"
+        }
+      ]
+    },
+    {
+      "source": "/crm-detail.html",
+      "destination": "/portfolio-desktop/crm-detail.html"
+    },
+    {
+      "source": "/crm.html",
+      "destination": "/portfolio-mobile/crm.html",
+      "has": [
+        {
+          "type": "header",
+          "key": "sec-ch-ua-mobile",
+          "value": "[?]1"
+        }
+      ]
+    },
+    {
+      "source": "/crm.html",
+      "destination": "/portfolio-mobile/crm.html",
+      "has": [
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*(iPhone|iPod|iPad|Android|Windows Phone|Opera Mini|BlackBerry|BB10|Mobile).*"
+        }
+      ]
+    },
+    {
+      "source": "/crm.html",
+      "destination": "/portfolio-desktop/crm.html"
+    },
+    {
+      "source": "/doctor-detail.html",
+      "destination": "/portfolio-mobile/doctor-detail.html",
+      "has": [
+        {
+          "type": "header",
+          "key": "sec-ch-ua-mobile",
+          "value": "[?]1"
+        }
+      ]
+    },
+    {
+      "source": "/doctor-detail.html",
+      "destination": "/portfolio-mobile/doctor-detail.html",
+      "has": [
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*(iPhone|iPod|iPad|Android|Windows Phone|Opera Mini|BlackBerry|BB10|Mobile).*"
+        }
+      ]
+    },
+    {
+      "source": "/doctor-detail.html",
+      "destination": "/portfolio-desktop/doctor-detail.html"
+    },
+    {
+      "source": "/doctor.html",
+      "destination": "/portfolio-mobile/doctor.html",
+      "has": [
+        {
+          "type": "header",
+          "key": "sec-ch-ua-mobile",
+          "value": "[?]1"
+        }
+      ]
+    },
+    {
+      "source": "/doctor.html",
+      "destination": "/portfolio-mobile/doctor.html",
+      "has": [
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*(iPhone|iPod|iPad|Android|Windows Phone|Opera Mini|BlackBerry|BB10|Mobile).*"
+        }
+      ]
+    },
+    {
+      "source": "/doctor.html",
+      "destination": "/portfolio-desktop/doctor.html"
+    },
+    {
+      "source": "/index.html",
+      "destination": "/portfolio-mobile/index.html",
+      "has": [
+        {
+          "type": "header",
+          "key": "sec-ch-ua-mobile",
+          "value": "[?]1"
+        }
+      ]
+    },
+    {
+      "source": "/index.html",
+      "destination": "/portfolio-mobile/index.html",
+      "has": [
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*(iPhone|iPod|iPad|Android|Windows Phone|Opera Mini|BlackBerry|BB10|Mobile).*"
+        }
+      ]
+    },
+    {
+      "source": "/index.html",
+      "destination": "/portfolio-desktop/index.html"
+    },
+    {
+      "source": "/travel-detail.html",
+      "destination": "/portfolio-mobile/travel-detail.html",
+      "has": [
+        {
+          "type": "header",
+          "key": "sec-ch-ua-mobile",
+          "value": "[?]1"
+        }
+      ]
+    },
+    {
+      "source": "/travel-detail.html",
+      "destination": "/portfolio-mobile/travel-detail.html",
+      "has": [
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*(iPhone|iPod|iPad|Android|Windows Phone|Opera Mini|BlackBerry|BB10|Mobile).*"
+        }
+      ]
+    },
+    {
+      "source": "/travel-detail.html",
+      "destination": "/portfolio-desktop/travel-detail.html"
+    },
+    {
+      "source": "/travel.html",
+      "destination": "/portfolio-mobile/travel.html",
+      "has": [
+        {
+          "type": "header",
+          "key": "sec-ch-ua-mobile",
+          "value": "[?]1"
+        }
+      ]
+    },
+    {
+      "source": "/travel.html",
+      "destination": "/portfolio-mobile/travel.html",
+      "has": [
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*(iPhone|iPod|iPad|Android|Windows Phone|Opera Mini|BlackBerry|BB10|Mobile).*"
+        }
+      ]
+    },
+    {
+      "source": "/travel.html",
+      "destination": "/portfolio-desktop/travel.html"
+    },
+    {
+      "source": "/ui-concepts.html",
+      "destination": "/portfolio-mobile/ui-concepts.html",
+      "has": [
+        {
+          "type": "header",
+          "key": "sec-ch-ua-mobile",
+          "value": "[?]1"
+        }
+      ]
+    },
+    {
+      "source": "/ui-concepts.html",
+      "destination": "/portfolio-mobile/ui-concepts.html",
+      "has": [
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*(iPhone|iPod|iPad|Android|Windows Phone|Opera Mini|BlackBerry|BB10|Mobile).*"
+        }
+      ]
+    },
+    {
+      "source": "/ui-concepts.html",
+      "destination": "/portfolio-desktop/ui-concepts.html"
     }
   ]
 }

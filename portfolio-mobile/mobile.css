@@ -1,0 +1,46 @@
+
+:root { font: 400 16px/1.5 "Inter Variable", Inter, Arial, sans-serif; color: var(--theme-text); background: var(--theme-background); -webkit-text-size-adjust: 100%; }
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; background: var(--theme-background); }
+[hidden] { display: none !important; }
+button, a { color: inherit; font: inherit; }
+a { text-decoration: none; }
+button { cursor: pointer; }
+h1, h2, p { margin: 0; }
+.site-header, main { width: min(100%, 520px); margin-inline: auto; --gut: clamp(18px, 5.13vw, 26px); }
+.site-header { position: relative; z-index: 6; padding: 14px var(--gut) 0; }
+.masthead { display: flex; justify-content: space-between; align-items: center; }
+.signature { display: block; width: 146px; height: auto; }
+:root[data-theme="dark"] .signature { filter: brightness(0) invert(1); }
+.masthead .theme-toggle { width: 44px; height: 44px; margin-right: -6px; border: 1px solid var(--theme-stroke); border-radius: 50%; }
+.contacts { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 6px; }
+.contacts button { padding: 0; min-height: 44px; border: 0; background: none; font-size: 13px; font-weight: 500; }
+.status { position: absolute; right: var(--gut); top: 100%; padding: 5px 10px; border: 1px solid var(--theme-stroke); border-radius: 8px; background: var(--theme-surface); font-size: 13px; }
+.intro { padding-inline: var(--gut); margin: 22px 0 12px; }
+h1 { font-size: clamp(24px, 7.65vw, 34px); font-weight: 550; line-height: 1.08; letter-spacing: -.05em; }
+.intro p { margin-top: 16px; max-width: 39ch; font-size: 14px; line-height: 1.5; color: var(--theme-secondary, #4f5558); }
+.television { position: relative; display: grid; place-items: center; height: 211px; margin: 8px auto 16px; }
+.television .hero-tv { position: absolute; inset: 50% auto auto 50%; translate: -50% -50%; scale: .62; }
+.hero-tv-channel-number { position: absolute; top: 7%; right: 7%; z-index: 4; color: #65ff59; font: 700 28px/1 monospace; text-shadow: 0 0 5px #46ff3e; }
+.sections { position: sticky; top: 0; z-index: 5; display: flex; gap: 4px; padding: 9px var(--gut); border-block: 1px solid var(--theme-stroke); background: rgb(255 255 255 / 60%); backdrop-filter: blur(52px); }
+:root[data-theme="dark"] .sections { background: rgb(0 0 0 / 60%); }
+.sections button { flex: 0 1 auto; min-height: 44px; padding: 0 clamp(10px, 3.8vw, 16px); border: 1px solid transparent; border-radius: 999px; background: none; font-size: 13px; white-space: nowrap; }
+.sections button[aria-current] { border-color: var(--theme-stroke); background: var(--theme-selected); }
+.projects, .about, .concepts { padding: 24px var(--gut) 44px; }
+.project + .project { margin-top: 38px; padding-top: 26px; border-top: 1px solid var(--theme-stroke); }
+.cover { display: block; width: 100%; height: auto; aspect-ratio: 752 / 535; border-radius: 16px; object-fit: cover; background: #edf0f3; }
+h2 { font-size: 19px; line-height: 1.23; font-weight: 620; letter-spacing: -.025em; }
+.project h2 { margin-bottom: 12px; }
+.project p { margin-top: 8px; font-size: 14px; }
+.metrics { display: flex; flex-wrap: wrap; gap: 6px 12px; list-style: none; padding: 0; margin: 12px 0 0; font-size: 12px; }
+.metrics li { display: flex; align-items: baseline; gap: 6px; }
+.metrics li::before { content: ''; width: 6px; height: 6px; background: var(--theme-stroke); border-radius: 50%; }
+.concepts { display: grid; gap: 24px; }
+.concepts video { display: block; width: 100%; aspect-ratio: 1; object-fit: contain; background: #f7f7f7; border-radius: 16px; }
+.concepts h2 { margin-top: 10px; }
+.about .portrait { width: 132px; border-radius: 18px; display: block; margin-bottom: 20px; }
+.about p { white-space: pre-line; font-size: 14px; }
+.about h2 { margin: 28px 0 12px; }
+.tools { list-style: none; display: flex; flex-wrap: wrap; gap: 12px; margin: 0; padding: 0; }
+.tools li { display: grid; justify-items: center; align-content: start; width: 64px; gap: 6px; font-size: 10px; }
+.tools img { width: 42px; height: 42px; object-fit: contain; }

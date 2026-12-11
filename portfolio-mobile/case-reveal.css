@@ -1,0 +1,48 @@
+@media screen and (prefers-reduced-motion: no-preference) {
+  [data-case-reveal="waiting"]:not(.case-preview),
+  .case-preview[data-case-reveal="waiting"] > .case-card {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  [data-case-reveal] {
+    --case-reveal-timing: 700ms cubic-bezier(.22, .61, .36, 1) both;
+  }
+
+  [data-case-reveal="running"] {
+    animation: case-scroll-fade var(--case-reveal-timing);
+  }
+
+  :is(img.graphic, .sorting-demo-frame, .crm-comparison)[data-case-reveal="running"] {
+    animation-name: case-scroll-fade, case-scroll-rise;
+  }
+
+  .case-preview[data-case-reveal="running"] .case-cover {
+    animation: case-scroll-rise var(--case-reveal-timing);
+  }
+}
+
+@keyframes case-scroll-rise {
+  from { translate: 0 12px; }
+  to { translate: none; }
+}
+@keyframes case-scroll-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: none; }
+
+  ::view-transition-group(root),
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: 320ms;
+    animation-timing-function: cubic-bezier(.4, 0, .2, 1);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .iphone-preview .mobile-case .mobile-case-content { animation: mobile-case-in 280ms cubic-bezier(.2,.7,.25,1) both; }
+}
+@keyframes mobile-case-in { from { opacity:.78; translate:0 6px; } to { opacity:1; translate:none; } }
