@@ -2,8 +2,8 @@
 :root { --ink-muted: #72787b; }
 :root[data-theme=dark] { --ink-muted: #8f9598; }
 .site-header, main, footer { --gut: 16px; }
-.site-header { padding-top: var(--mobile-header-padding, 20px); }
-.masthead { height: var(--mobile-masthead-height, 58px); gap: clamp(8px, 5vw, 20px); }
+.site-header { padding-top: 20px; }
+.masthead { height: 58px; gap: clamp(8px, 5vw, 20px); }
 .signature { width: clamp(125px, 38.1vw, 153px); }
 .masthead .theme-toggle { width: 52px; height: 52px; margin: 0; flex: none; }
 .contact-menu { position: relative; margin-left: auto; }
@@ -14,7 +14,7 @@ summary::-webkit-details-marker { display:none; }
 .contact-menu:not([open]) .contacts { display: none; }
 .status { z-index: 9; }
 .television { height: auto; aspect-ratio: 274 / 268; width: var(--tv-width); margin: var(--tv-gap) auto 24px; }
-main { --tv-width: min(274px, 74vw, max(130px, calc(55lvh - 196px))); --tv-gap: clamp(26px, calc(70px - (874px - 100lvh) * .19), 70px); }
+main { --tv-width: min(274px, 74vw, max(130px, calc(55dvh - 196px))); --tv-gap: clamp(26px, calc(70px - (874px - 100dvh) * .19), 70px); }
 .television .hero-tv { inset: 50% auto auto 50%; translate: -50% -50%; scale: var(--tv-scale, .787356); }
 .mobile-tv-controls { position: relative; left: auto; top: auto; grid-auto-flow: column; justify-content: center; gap: 32px; width: max-content; margin: 0 auto; }
 .mobile-tv-controls button { width: 52px; height: 52px; }
