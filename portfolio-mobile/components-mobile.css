@@ -48,9 +48,9 @@ main > .canvas { width:100% !important; }
 .carousel-track .shot { position:absolute; top:0; left:23px; display:block; width:var(--carousel-card-width); height:100%; border-radius:28px; pointer-events:none; object-fit:cover; background:#f7f7f7; }
 .carousel-track .shot-contain { object-fit:contain; }
 
-.about .portrait-card { position:relative; width:196px; height:208px; perspective:700px; margin-bottom:24px; border-radius:18px; }
+.about .portrait-card { position:relative; width:196px; height:208px; perspective:700px; margin-bottom:24px; border-radius:48px; }
 .about-bio > p + p { margin-block-start:20px; }
-.portrait-card img { width:100%; height:100%; display:block; object-fit:cover; border-radius:inherit; pointer-events:none; }
+.portrait-card img { width:100%; height:100%; display:block; object-fit:cover; object-position:center 65%; border-radius:inherit; pointer-events:none; }
 .portrait-card[data-reveal=waiting], .portrait-card[data-reveal=waiting] + .about-bio { opacity:0; }
 .portrait-card[data-reveal=running] { animation:portrait-turn-in 1s linear(0,.215 5%,.43 11%,.743 22%,.907 30%,.978 35%,1.066 45%,1.097 55%,1.09 65%,1.06 75%,1.017 88%,1) both, about-fade-in 400ms ease both; }
 .portrait-card[data-reveal=running] + .about-bio { animation:about-fade-in 850ms cubic-bezier(.3,0,.25,1) both; }

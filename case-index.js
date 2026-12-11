@@ -67,9 +67,7 @@ outline.addEventListener("click", event => {
 });
 
 document.addEventListener("click", event => {
-  const control = event.target.closest(".case-top-button, [data-scroll-top]");
-  if (!control || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-  event.preventDefault();
+  if (!event.target.closest(".case-top-button")) return;
   const heading = document.querySelector(".canvas h1");
   heading.setAttribute("tabindex", "-1");
   scrollToCaseHeading(heading);
