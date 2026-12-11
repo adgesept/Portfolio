@@ -1,3 +1,8 @@
+/* Set the typeface on the portfolio roots, including controls outside main. */
+body > :is(.canvas-shell, .case-index, .case-back-link, .case-top-button, .hero-arrival-status, .message-dialog) {
+  font-family: "Inter Variable", Inter, Arial, sans-serif;
+}
+
 :root {
   color-scheme: light;
   --theme-background: #fff;
