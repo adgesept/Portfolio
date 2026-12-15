@@ -26,7 +26,7 @@
   const powerTime = 850;
   const tuningTime = 240;
   const channelTime = 3000;
-  const videoPreviewTime = 15000;
+  const videoChannelSeconds = 15;
   const bufferingTime = 10000;
   const remoteDelay = 180;
   const snowPeriod = 1000 / 30;
@@ -44,8 +44,6 @@
   let warmupTimer;
   let hoveredKey;
   let videoFailed = false;
-  let previewVideoFailed = false;
-  let previewChannels = true;
   let soundEnabled = false;
   let snowRequest = 0;
   let lastSnowTime = 0;
@@ -342,9 +340,8 @@
     unloadVideo(video);
   }
 
-  function getChannelSource(number, preview) {
-    const channel = channels[number - 1]?.dataset;
-    return preview ? channel?.tvPreviewSrc ?? channel?.tvVideoSrc : channel?.tvVideoSrc;
+  function getChannelSource(number) {
+    return channels[number - 1]?.dataset.tvVideoSrc;
   }
 
   function nextChannelNumber() {
@@ -377,8 +374,8 @@
     warmupTimer = window.setTimeout(() => {
       if (tv.dataset.state !== "playing" || pendingChannel !== null) return;
       const currentSource = video.getAttribute("src");
-      const hoverSource = hoveredKey && !remotePanel.inert && getChannelSource(remoteChannelNumber(hoveredKey), false);
-      const source = hoverSource && hoverSource !== currentSource ? hoverSource : getChannelSource(nextChannelNumber(), previewChannels);
+      const hoverSource = hoveredKey && !remotePanel.inert && getChannelSource(remoteChannelNumber(hoveredKey));
+      const source = hoverSource && hoverSource !== currentSource ? hoverSource : getChannelSource(nextChannelNumber());
       if (source && standbyVideo.getAttribute("src") === source) return;
       unloadVideo(standbyVideo);
       if (!source || currentSource === source) return;
@@ -404,16 +401,9 @@
 
   function failVideo() {
     if (!video.hasAttribute("src") || tv.dataset.state !== "playing") return;
-    const channel = channels[activeChannel - 1]?.dataset;
-    const wasPreview = previewChannels && channel?.tvPreviewSrc === video.getAttribute("src");
     releaseVideo();
-    if (wasPreview && pendingChannel === null) {
-      previewVideoFailed = true;
-      syncVideoPlayback();
-      return;
-    }
     videoFailed = true;
-    if (!previewChannels && pendingChannel === null) {
+    if (pendingChannel === null) {
       window.clearTimeout(timer);
       timer = window.setTimeout(tuneNextChannel, channelTime);
     }
@@ -432,7 +422,7 @@
       return;
     }
 
-    const source = getChannelSource(activeChannel, previewChannels && !previewVideoFailed);
+    const source = getChannelSource(activeChannel);
     if (!source || videoFailed || !video.paused || video.ended || pendingChannel !== null) return;
     if (!video.hasAttribute("src")) useVideoSource(source);
     const playingVideo = video;
@@ -453,7 +443,6 @@
   function selectChannel(number) {
     releaseVideo();
     videoFailed = false;
-    previewVideoFailed = false;
     const previous = channels[activeChannel - 1];
     const next = channels[number - 1];
     if (previous) previous.hidden = true;
@@ -485,13 +474,12 @@
       root.dispatchEvent(new Event("hero-arrival-finished"));
       root.classList.add("hero-arrival-signed");
     }
-    const hasVideo = Boolean(channels[activeChannel - 1]?.dataset.tvVideoSrc);
-    if (previewChannels || !hasVideo) {
-      const delay = hasVideo ? videoPreviewTime : channelTime;
-      timer = window.setTimeout(tuneNextChannel, delay);
+    if (getChannelSource(activeChannel)) {
+      syncVideoPlayback();
+    } else {
+      timer = window.setTimeout(tuneNextChannel, channelTime);
+      scheduleWarmup();
     }
-    if (hasVideo) syncVideoPlayback();
-    else scheduleWarmup();
   }
 
   function tuneNextChannel() {
@@ -521,7 +509,6 @@
       tv.dataset.state = "playing";
       updateSignalSnow();
     }
-    previewChannels = false;
     pendingChannel = number;
     window.clearTimeout(warmupTimer);
     timer = window.setTimeout(() => {
@@ -535,7 +522,6 @@
   }
 
   function turnOn() {
-    previewChannels = true;
     selectChannel(1);
     for (const button of [power, remotePower]) button.setAttribute("aria-pressed", "true");
     if (reducedMotion.matches) {
@@ -610,13 +596,12 @@
       stopWarmup();
       watchBuffering();
     });
-    element.addEventListener("ended", () => {
-      if (element !== video) return;
-      window.clearTimeout(videoTimer);
-      if (!previewChannels && video.ended && pendingChannel === null && tv.dataset.state === "playing") {
-        tuneNextChannel();
-      }
-    });
+    function finishVideoChannel() {
+      if (element !== video || pendingChannel !== null || tv.dataset.state !== "playing") return;
+      if (element.ended || element.currentTime >= videoChannelSeconds) tuneNextChannel();
+    }
+    element.addEventListener("timeupdate", finishVideoChannel);
+    element.addEventListener("ended", finishVideoChannel);
     element.addEventListener("error", () => {
       if (element === video) failVideo();
     });

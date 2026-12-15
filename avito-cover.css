@@ -48,6 +48,12 @@
   height: auto;
 }
 
+.avito-vacancies-rest .avito-cover-scroll {
+  position: relative;
+  top: var(--avito-vacancies-top);
+  transform: none !important;
+}
+
 .avito-cover-scene .avito-cover-orbit {
   position: absolute;
   left: -11.1554%;
