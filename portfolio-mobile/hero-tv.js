@@ -63,7 +63,7 @@
 
     const results = await Promise.allSettled(turn.sheets.map(async (sheet) => {
       const image = new Image();
-      image.src = sheet.src;
+      image.src = new URL(sheet.src, window.location.origin).href;
       await image.decode();
       if (image.naturalWidth !== turn.columns * sheet.width ||
           image.naturalHeight !== Math.ceil(sheet.count / turn.columns) * sheet.height) {
