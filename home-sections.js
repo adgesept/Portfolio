@@ -11,6 +11,7 @@
   const carousel = concepts.panel.querySelector(".carousel-track");
   const bio = about.panel.querySelector(".about-bio");
   const signature = document.querySelector(".hero-signature");
+  const footerContact = document.querySelector(".portfolio-footer .contact-control");
   const topButton = document.createElement("button");
   topButton.type = "button";
   topButton.className = "home-top-button";
@@ -43,6 +44,10 @@
   function trackSection() {
     topButton.hidden = scrollY <= 0;
     const viewportBottom = document.documentElement.clientHeight;
+    if (footerContact && !topButton.hidden) {
+      const contact = footerContact.getBoundingClientRect();
+      topButton.style.setProperty("--home-footer-inset", (viewportBottom - contact.top - contact.height / 2) + "px");
+    }
     const carouselBounds = carousel.getBoundingClientRect();
     const portraitTop = startOf(about.panel);
     const bioBottom = bio.getBoundingClientRect().bottom;

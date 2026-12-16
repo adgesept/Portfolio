@@ -8,12 +8,14 @@
 }
 
 .home-top-button {
+  --home-top-size: 56px;
+  --home-top-clearance: 24px;
   position: fixed;
   z-index: 50;
   inset-inline-end: max(24px, env(safe-area-inset-right));
-  inset-block-end: max(24px, env(safe-area-inset-bottom));
-  width: 56px;
-  height: 56px;
+  inset-block-end: max(var(--home-top-clearance), env(safe-area-inset-bottom), calc(var(--home-footer-inset, 0px) - var(--home-top-size) / 2));
+  width: var(--home-top-size);
+  height: var(--home-top-size);
   display: grid;
   place-items: center;
   padding: 0;
@@ -30,15 +32,14 @@
 .home-top-button:focus-visible { outline: 2px solid #166fee; outline-offset: 3px; }
 
 @media (max-width: 1023px) {
-  .home-top-button { width: 52px; height: 52px; }
+  .home-top-button { --home-top-size: 52px; }
 }
 
 @media (max-width: 599px) {
   .home-top-button {
     inset-inline-end: max(16px, env(safe-area-inset-right));
-    inset-block-end: max(16px, env(safe-area-inset-bottom));
-    width: 48px;
-    height: 48px;
+    --home-top-clearance: 16px;
+    --home-top-size: 48px;
   }
 }
 
