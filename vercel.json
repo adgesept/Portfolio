@@ -1,4 +1,5 @@
 {
+  "git": { "deploymentEnabled": { "layero": false } },
   "redirects": [
     {
       "source": "/case-crm.html",
