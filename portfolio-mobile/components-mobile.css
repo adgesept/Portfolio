@@ -12,7 +12,7 @@
 
 main > .canvas { width:100% !important; }
 .portfolio-sections { position:relative; }
-.portfolio-panel + .portfolio-panel { margin-block-start:40px; }
+.portfolio-panel + .portfolio-panel { margin-block-start:80px; }
 .sections-anchor { position:absolute; inset:0 auto auto 0; }
 .sticky-tabs-rail { position:sticky; top:0; z-index:5; }
 .sections { position:relative; isolation:isolate; justify-content:space-between; height:71px; border:0; padding:11px 16px 10px; align-items:center; background:none !important; backdrop-filter:none; }
