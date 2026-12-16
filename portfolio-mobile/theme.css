@@ -83,7 +83,7 @@ body > :is(.canvas-shell, .case-index, .case-back-link, .case-top-button, .hero-
     inset 1px 1px 1px rgb(255 255 255 / .28), inset -1px -1px 1px rgb(255 255 255 / .08);
 }
 
-:root[data-theme="dark"] :is(.section-tab, .version-tab):hover:not([aria-current="page"]),
+:root[data-theme="dark"] :is(.section-tab:not([aria-current]), .version-tab:not([aria-current="page"])):hover,
 :root[data-theme="dark"] :is(.case-top-button, .case-back-link, .carousel-controls button, .close-dialog):hover {
   background: var(--theme-selected) !important;
 }
@@ -106,7 +106,7 @@ body > :is(.canvas-shell, .case-index, .case-back-link, .case-top-button, .hero-
   filter: brightness(.90) contrast(1.22);
 }
 
-:root[data-theme="dark"] :is(.section-tab, .version-tab):not([aria-current="page"]),
+:root[data-theme="dark"] :is(.section-tab:not([aria-current]), .version-tab:not([aria-current="page"])),
 :root[data-theme="dark"] :is(span.about-secondary, .case-metrics) {
   color: var(--theme-secondary) !important;
 }

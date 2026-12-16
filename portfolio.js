@@ -2,15 +2,9 @@ const canvas = document.querySelector(".canvas");
 const canvasWidth = Number.parseFloat(canvas.style.width);
 const sections = document.querySelector(".portfolio-sections");
 const tabsRail = sections.querySelector(".sticky-tabs-rail");
-const tabsNav = tabsRail.querySelector("#portfolio-tabs");
-const tabs = new Map([...tabsNav.querySelectorAll(".section-tab")].map(tab => [tab.dataset.section, tab]));
-const panels = new Map([...sections.querySelectorAll(".portfolio-panel")].map(panel => [panel.dataset.section, panel]));
-const conceptsPanel = panels.get("ui-concepts");
+const conceptsPanel = sections.querySelector('.portfolio-panel[data-section="ui-concepts"]');
 const track = conceptsPanel.querySelector(".carousel-track");
-const sectionHash = "#portfolio-section";
-let activeSection;
 let carousel;
-let setPortraitEntrance;
 
 function updateStickyTabs() {
   if (tabsRail) tabsRail.classList.toggle("is-stuck", tabsRail.getBoundingClientRect().top <= 0);
@@ -23,79 +17,10 @@ function fitCanvas() {
   canvas.style.setProperty("--portfolio-canvas-zoom", zoom);
   canvas.style.setProperty("--portfolio-viewport-height", clientHeight / zoom + "px");
   if (tabsRail) canvas.style.setProperty("--canvas-gutter", canvas.getBoundingClientRect().left / zoom + "px");
-  if (activeSection === "ui-concepts") {
-    const left = track.parentElement.getBoundingClientRect().left;
-    track.style.setProperty("--carousel-inset", left / zoom + "px");
-    carousel?.layout();
-  }
-  updateStickyTabs();
-}
 
-function sectionFromLocation() {
-  const section = new URLSearchParams(location.search).get("section");
-  return panels.has(section) ? section : "cases";
-}
-
-function showSection(section, animate = false) {
-  if (section === activeSection) return;
-  const previous = panels.get(activeSection);
-  const restoreFocus = previous?.contains(document.activeElement);
-  const panel = panels.get(section);
-  const tab = tabs.get(section);
-
-  if (previous === conceptsPanel) carousel.leave(animate);
-  if (activeSection === "about") setPortraitEntrance?.(false);
-  if (panel === conceptsPanel) carousel?.cancelExit();
-  const waitForExit = conceptsPanel.hasAttribute("data-carousel-exiting");
-  for (const [key, item] of panels) {
-    item.hidden = !item.hasAttribute("data-carousel-exiting") && (key !== section || waitForExit);
-  }
-  activeSection = section;
-
-  for (const link of tabs.values()) link.removeAttribute("aria-current");
-  tab.setAttribute("aria-current", "page");
-  const label = tab.getAttribute("aria-label");
-  canvas.closest("main").setAttribute("aria-label", label);
-  document.title = label + " — Ваге Цатурян";
-
-  if (animate) sections.classList.add("has-switched-section");
-  tabsNav.style.setProperty("--section-indicator-x", tab.style.left);
-  tabsNav.style.setProperty("--section-indicator-width", tab.style.width);
-  canvas.style.setProperty("--portfolio-panel-height", panel.style.height);
-  fitCanvas();
-
-  function showPanel() {
-    if (activeSection !== section) return;
-    panel.hidden = false;
-    if (section === "ui-concepts") {
-      carousel ??= setupCarousel();
-      carousel.start();
-    } else if (section === "about") {
-      if (!setPortraitEntrance) {
-        setupToolGrid(panel.querySelector(".tool-grid"));
-        setPortraitEntrance = setupPortrait(panel.querySelector(".portrait-card"));
-      }
-      setPortraitEntrance(animate);
-      if (animate) panel.dispatchEvent(new Event("about-panel-enter"));
-    } else if (animate) {
-      panel.dispatchEvent(new Event("case-panel-enter"));
-    }
-  }
-
-  if (waitForExit) carousel.afterExit(showPanel);
-  else showPanel();
-  if (restoreFocus) tab.focus({ preventScroll: true });
-}
-
-function navigateSection(section, goHome) {
-  if (section === activeSection && !goHome) return;
-  const railTop = tabsRail.getBoundingClientRect().top;
-  const scrollTarget = goHome ? 0 : Math.ceil(scrollY + railTop);
-  if (section !== activeSection) {
-    history.pushState(null, "", tabs.get(section).href);
-    showSection(section, true);
-  }
-  if (goHome || railTop <= 0) window.scrollTo({ top: scrollTarget, behavior: "instant" });
+  const left = track.parentElement.getBoundingClientRect().left;
+  track.style.setProperty("--carousel-inset", left / zoom + "px");
+  carousel?.layout();
   updateStickyTabs();
 }
 
@@ -163,10 +88,6 @@ document.addEventListener("click", event => {
     showContactMessage(missing.dataset.missing, "В макете для этой ссылки пока не указан адрес.");
     return;
   }
-  const link = event.target.closest(".section-tab, .brand-link");
-  if (!link || event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-  event.preventDefault();
-  navigateSection(link.dataset.section ?? "cases", link.classList.contains("brand-link"));
 });
 
 for (const dialog of document.querySelectorAll("dialog")) {
@@ -187,17 +108,14 @@ function setupCarousel() {
   const arrivalDuration = 940;
   const continuationDuration = 400;
   const continuationDistance = autoSpeed * continuationDuration / 1000;
-  const exitDuration = 430;
   const friction = 6;
   let cardWidth;
   let viewWidth;
   let pitch;
-  let active = false;
   let visible = false;
   let pausedByKeyboard = false;
   let entrance;
   let entranceMediaReady = false;
-  let exit;
   let position = 0;
   let velocity = autoSpeed;
   let frame = 0;
@@ -232,16 +150,16 @@ function setupCarousel() {
   function render() {
     for (const [index, video] of videos.entries()) {
       const offset = wrappedOffset(index * pitch - position);
-      const shown = exit ? exit.cards.has(video) : !entrance || reachesLeftEdge(offset);
+      const shown = !entrance || reachesLeftEdge(offset);
       video.style.visibility = shown ? "" : "hidden";
       video.style.transform = translation(offset);
-      controlVideo(video, shown && (active || exit) && visible && !document.hidden && (!entrance || entranceMediaReady || drag) &&
+      controlVideo(video, shown && visible && !document.hidden && (!entrance || entranceMediaReady || drag) &&
         Math.abs(offset) < (viewWidth + cardWidth) / 2 + 72);
     }
   }
 
   function shouldMove() {
-    return active && visible && !document.hidden && !reduceMotion.matches && !pausedByKeyboard && !drag;
+    return visible && !document.hidden && !reduceMotion.matches && !pausedByKeyboard && !drag;
   }
 
   function syncMotion() {
@@ -309,66 +227,6 @@ function setupCarousel() {
       render();
       syncMotion();
     };
-  }
-
-  function cancelExit() {
-    if (!exit) return;
-    exit.animation.cancel();
-    exit = undefined;
-    conceptsPanel.removeAttribute("data-carousel-exiting");
-    conceptsPanel.inert = false;
-  }
-
-  function finishExit() {
-    const onComplete = exit.onComplete;
-    conceptsPanel.hidden = true;
-    cancelExit();
-    render();
-    onComplete?.();
-  }
-
-  function leave(animate) {
-    const bounds = track.getBoundingClientRect();
-    const shift = (strip.getBoundingClientRect().left - bounds.left) / Number(canvas.style.zoom);
-    const cards = new Set();
-    let rightmost = -Infinity;
-    if (animate && !reduceMotion.matches && !document.hidden && bounds.bottom > 0 && bounds.top < innerHeight) {
-      for (const [index, video] of videos.entries()) {
-        const offset = wrappedOffset(index * pitch - position);
-        if (entrance && !reachesLeftEdge(offset)) continue;
-        const left = offset + shift - cardWidth / 2;
-        const right = left + cardWidth;
-        if (right <= -viewWidth / 2 || left >= viewWidth / 2) continue;
-        cards.add(video);
-        rightmost = Math.max(rightmost, offset + cardWidth / 2);
-      }
-    }
-
-    active = false;
-    entrance?.cancel();
-    entrance = undefined;
-    cancelAnimationFrame(frame);
-    frame = 0;
-    if (drag) {
-      const { id } = drag;
-      drag = undefined;
-      track.classList.remove("is-dragging");
-      if (track.hasPointerCapture(id)) track.releasePointerCapture(id);
-    }
-    if (cards.size) {
-      conceptsPanel.dataset.carouselExiting = "";
-      conceptsPanel.inert = true;
-      const target = -viewWidth / 2 - rightmost;
-      const animation = strip.animate(
-        [{ transform: translation(shift) }, { transform: translation(target) }],
-        { duration: exitDuration, easing: "cubic-bezier(.28, .04, .65, .4)", fill: "both" }
-      );
-      exit = { animation, cards };
-      animation.onfinish = () => {
-        if (exit?.animation === animation) finishExit();
-      };
-    }
-    render();
   }
 
   track.addEventListener("pointerdown", event => {
@@ -443,7 +301,6 @@ function setupCarousel() {
     syncMotion();
   });
   reduceMotion.addEventListener("change", () => {
-    if (reduceMotion.matches && exit) finishExit();
     if (reduceMotion.matches && entrance) {
       entrance.cancel();
       entrance = undefined;
@@ -469,7 +326,6 @@ function setupCarousel() {
   return {
     layout,
     start() {
-      active = true;
       position = 0;
       velocity = autoSpeed;
       lastTime = performance.now();
@@ -479,11 +335,6 @@ function setupCarousel() {
         if (video.currentTime > 0) video.currentTime = 0;
       }
       layout(!reduceMotion.matches && !pausedByKeyboard);
-    },
-    leave,
-    cancelExit,
-    afterExit(callback) {
-      exit.onComplete = callback;
     },
   };
 }
@@ -628,9 +479,11 @@ function setupPortrait(portrait) {
   return setEntrance;
 }
 
-showSection(sectionFromLocation());
-if (location.hash === sectionHash) document.querySelector(sectionHash).scrollIntoView();
-updateStickyTabs();
+fitCanvas();
+carousel = setupCarousel();
+carousel.start();
+const about = sections.querySelector('.portfolio-panel[data-section="about"]');
+setupToolGrid(about.querySelector(".tool-grid"));
+setupPortrait(about.querySelector(".portrait-card"))(true);
 window.addEventListener("resize", fitCanvas);
 window.addEventListener("scroll", updateStickyTabs, { passive: true });
-window.addEventListener("popstate", () => showSection(sectionFromLocation(), true));

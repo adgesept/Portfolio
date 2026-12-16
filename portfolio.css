@@ -122,7 +122,7 @@ h1, h2, h3, p { margin: 0; }
   inset-inline-start: calc(100% + 10px);
 }
 
-.nav-link:hover:not([aria-current="page"], .brand-link, .case-card, .case-back-link, .case-home-link) { background-color: rgba(35, 35, 35, .045) !important; }
+.nav-link:hover:not([aria-current], .brand-link, .case-card, .case-back-link, .case-home-link) { background-color: rgba(35, 35, 35, .045) !important; }
 .brand-link, .case-card { cursor: pointer; }
 .case-cover { overflow: hidden; }
 .case-cover img {
@@ -161,7 +161,9 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible { outline: 2px s
 html:has(.canvas-with-sticky-tabs) { scrollbar-gutter: stable; }
 body:has(.canvas-with-sticky-tabs) { overflow-x: clip; }
 .canvas-with-sticky-tabs {
-  --portfolio-panel-height: 2380px;
+  --portfolio-cases-height: 2380px;
+  --portfolio-about-height: 1001px;
+  --portfolio-section-gap: 240px;
   --portfolio-frame-top: 40px;
   --portfolio-intro-top: 670px;
   --portfolio-intro-height: 108px;
@@ -170,7 +172,9 @@ body:has(.canvas-with-sticky-tabs) { overflow-x: clip; }
   --portfolio-tabs-top: calc(var(--portfolio-hero-height) + 80px - var(--portfolio-hero-lift) + var(--portfolio-hero-extra, 0px));
   --portfolio-panel-top: 131px;
   --concept-card-height: clamp(620px, calc(var(--portfolio-viewport-height, 100vh) - 162px), 900px);
-  --portfolio-section-height: calc(var(--portfolio-panel-top) + var(--portfolio-panel-height));
+  --portfolio-concepts-top: calc(var(--portfolio-panel-top) + var(--portfolio-cases-height) + var(--portfolio-section-gap));
+  --portfolio-about-top: calc(var(--portfolio-concepts-top) + var(--concept-card-height) + var(--portfolio-section-gap));
+  --portfolio-section-height: calc(var(--portfolio-about-top) + var(--portfolio-about-height));
   --portfolio-main-height: calc(var(--portfolio-tabs-top) + var(--portfolio-section-height));
   --portfolio-footer-top: calc(var(--portfolio-main-height) + 200px);
   height: calc(var(--portfolio-footer-top) + 177px);
@@ -191,6 +195,8 @@ body:has(.canvas-with-sticky-tabs) { overflow-x: clip; }
   height: var(--portfolio-section-height);
 }
 .portfolio-panel { top: var(--portfolio-panel-top); }
+.portfolio-panel[data-section="ui-concepts"] { top: var(--portfolio-concepts-top); }
+.portfolio-panel[data-section="about"] { top: var(--portfolio-about-top); }
 .portfolio-footer { top: var(--portfolio-footer-top); }
 .sticky-tabs-rail {
   height: calc(var(--portfolio-section-height) + 332px);
@@ -206,7 +212,7 @@ body:has(.canvas-with-sticky-tabs) { overflow-x: clip; }
   pointer-events: auto;
   transition: color 180ms ease, background-color 180ms ease;
 }
-.sticky-tabs-bar .section-tab[aria-current="page"] { color: #232323; }
+.sticky-tabs-bar .section-tab[aria-current] { color: #232323; }
 .section-indicator {
   position: absolute;
   top: 21px;
