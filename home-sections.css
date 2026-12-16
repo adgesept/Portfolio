@@ -1,10 +1,36 @@
 #portfolio-tabs .section-tab[aria-current],
 #portfolio-tabs .section-tab[aria-current] .text-layer {
-  color: #fff !important;
+  color: var(--active-tab-text, #fff) !important;
+}
+
+:root[data-theme="light"] #portfolio-tabs {
+  --active-tab-text: #232323;
+  --active-tab-glass: url("/assets-350c61ca36cb/home-tab-light-cases.png");
+}
+
+:root[data-theme="light"] #portfolio-tabs:has([data-section="ui-concepts"][aria-current]) {
+  --active-tab-glass: url("/assets-350c61ca36cb/home-tab-light-ui-concepts.png");
+}
+
+:root[data-theme="light"] #portfolio-tabs:has([data-section="about"][aria-current]) {
+  --active-tab-glass: url("/assets-350c61ca36cb/home-tab-light-about.png");
+}
+
+:root.mobile-home[data-theme="light"] #portfolio-tabs {
+  --active-tab-glass: url("/assets-350c61ca36cb/home-tab-light-mobile-cases.png");
+}
+
+:root.mobile-home[data-theme="light"] #portfolio-tabs:has([data-section="ui-concepts"][aria-current]) {
+  --active-tab-glass: url("/assets-350c61ca36cb/home-tab-light-mobile-ui-concepts.png");
+}
+
+:root.mobile-home[data-theme="light"] #portfolio-tabs:has([data-section="about"][aria-current]) {
+  --active-tab-glass: url("/assets-350c61ca36cb/home-tab-light-mobile-about.png");
 }
 
 :root[data-theme="light"] #portfolio-tabs .section-indicator {
-  background: #232323;
+  background: var(--active-tab-glass) center / 100% 100% no-repeat;
+  box-shadow: none;
 }
 
 .home-top-button {
