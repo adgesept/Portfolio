@@ -1,5 +1,7 @@
 const canvas = document.querySelector(".canvas");
 const canvasWidth = Number.parseFloat(canvas.style.width);
+const hero = document.querySelector(".portfolio-hero");
+const desktopViewport = matchMedia("(min-width: 701px)");
 const sections = document.querySelector(".portfolio-sections");
 const tabsRail = sections.querySelector(".sticky-tabs-rail");
 const conceptsPanel = sections.querySelector('.portfolio-panel[data-section="ui-concepts"]');
@@ -16,6 +18,15 @@ function fitCanvas() {
   canvas.style.zoom = zoom;
   canvas.style.setProperty("--portfolio-canvas-zoom", zoom);
   canvas.style.setProperty("--portfolio-viewport-height", clientHeight / zoom + "px");
+
+  if (desktopViewport.matches) {
+    const layout = getComputedStyle(canvas);
+    const frameInset = Number.parseFloat(layout.getPropertyValue("--portfolio-frame-inset"));
+    const sectionGap = Number.parseFloat(layout.getPropertyValue("--portfolio-hero-section-gap"));
+    const firstScreenHeight = frameInset + hero.offsetHeight + sectionGap;
+    canvas.style.setProperty("--portfolio-first-screen-scale", Math.min(1, clientHeight / (firstScreenHeight * zoom)));
+  }
+
   if (tabsRail) canvas.style.setProperty("--canvas-gutter", canvas.getBoundingClientRect().left / zoom + "px");
 
   const left = track.parentElement.getBoundingClientRect().left;
