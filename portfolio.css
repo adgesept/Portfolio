@@ -164,12 +164,14 @@ body:has(.canvas-with-sticky-tabs) { overflow-x: clip; }
   --portfolio-cases-height: 2380px;
   --portfolio-about-height: 1001px;
   --portfolio-section-gap: 240px;
-  --portfolio-frame-top: 40px;
+  --portfolio-frame-inset: 40px;
+  --portfolio-frame-top: var(--portfolio-frame-inset);
+  --portfolio-hero-section-gap: 80px;
   --portfolio-intro-top: 670px;
   --portfolio-intro-height: 108px;
   --portfolio-hero-height: calc(var(--portfolio-intro-top) + var(--portfolio-intro-height));
   --portfolio-hero-lift: clamp(0px, var(--portfolio-frame-top) + var(--portfolio-hero-height) + 64px - var(--portfolio-viewport-height, 100vh), 186px);
-  --portfolio-tabs-top: calc(var(--portfolio-hero-height) + 80px - var(--portfolio-hero-lift) + var(--portfolio-hero-extra, 0px));
+  --portfolio-tabs-top: calc(var(--portfolio-hero-height) + var(--portfolio-hero-section-gap) - var(--portfolio-hero-lift) + var(--portfolio-hero-extra, 0px));
   --portfolio-panel-top: 131px;
   --concept-card-height: clamp(620px, calc(var(--portfolio-viewport-height, 100vh) - 162px), 900px);
   --portfolio-concepts-top: calc(var(--portfolio-panel-top) + var(--portfolio-cases-height) + var(--portfolio-section-gap));
@@ -180,6 +182,23 @@ body:has(.canvas-with-sticky-tabs) { overflow-x: clip; }
   height: calc(var(--portfolio-footer-top) + 177px);
   overflow: visible;
 }
+@media (min-width: 701px) {
+  .canvas-with-sticky-tabs {
+    --portfolio-first-screen-scale: 1;
+    --portfolio-hero-lift: 0px;
+    --portfolio-frame-top: calc(var(--portfolio-frame-inset) * var(--portfolio-first-screen-scale));
+    --portfolio-tabs-top: max(
+      calc((var(--portfolio-hero-height) + var(--portfolio-hero-section-gap)) * var(--portfolio-first-screen-scale)),
+      calc(var(--portfolio-viewport-height, 100vh) - var(--portfolio-frame-top))
+    );
+  }
+
+  .portfolio-hero {
+    scale: var(--portfolio-first-screen-scale);
+    transform-origin: center top;
+  }
+}
+
 .portfolio-frame {
   top: var(--portfolio-frame-top);
   height: calc(var(--portfolio-footer-top) + 57px);
